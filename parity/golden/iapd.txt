@@ -1,0 +1,6 @@
+CASE  1
+     RET(   1)=00000019
+CASE  2
+     RET(   1)=FFFFFFFD
+CASE  3
+     RET(   1)=00000005
