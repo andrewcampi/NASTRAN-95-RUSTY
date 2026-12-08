@@ -114,3 +114,6 @@ pub mod smcrtr;
 pub mod smcccd;
 pub mod smchlp;
 pub mod smcccs;
+pub mod angtrs;
+pub mod krshft;
+pub mod redu;

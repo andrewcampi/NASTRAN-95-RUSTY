@@ -82,6 +82,8 @@ pub struct Context {
     pub xfist: WordBuf,
     /// `COMMON /XLINK/` (222 words, used by 6 units).
     pub xlink: WordBuf,
+    /// `COMMON /XMSSG/` (43 words, used by 478 units).
+    pub xmssg: WordBuf,
     /// `COMMON /XXFIAT/` (24 words, used by 8 units).
     pub xxfiat: WordBuf,
     /// `COMMON /ZBLPKX/` (5 words, used by 71 units).
@@ -137,6 +139,7 @@ impl Context {
             xfiat: WordBuf::new(1103),
             xfist: WordBuf::new(114),
             xlink: WordBuf::new(222),
+            xmssg: WordBuf::new(43),
             xxfiat: WordBuf::new(24),
             zblpkx: WordBuf::new(16),
             zntpkx: WordBuf::new(16),
@@ -2717,6 +2720,12 @@ impl Context {
         ctx.ginox.set_i32(634, 0i32);
         ctx.ginox.set_i32(635, 0i32);
         ctx.ginox.set_i32(636, 0i32);
+        ctx.xmssg.set_str(1, &etch_f77_rt::FStr::from_str(23, "0*** USER FATAL MESSAGE"));
+        ctx.xmssg.set_str(7, &etch_f77_rt::FStr::from_str(25, "0*** USER WARNING MESSAGE"));
+        ctx.xmssg.set_str(14, &etch_f77_rt::FStr::from_str(29, "0*** USER INFORMATION MESSAGE"));
+        ctx.xmssg.set_str(22, &etch_f77_rt::FStr::from_str(25, "0*** SYSTEM FATAL MESSAGE"));
+        ctx.xmssg.set_str(29, &etch_f77_rt::FStr::from_str(27, "0*** SYSTEM WARNING MESSAGE"));
+        ctx.xmssg.set_str(36, &etch_f77_rt::FStr::from_str(31, "0*** SYSTEM INFORMATION MESSAGE"));
         ctx.ntime.set_i32(1, 16i32);
         ctx.ntime.set_f32(2, 0.0_f32);
         ctx.ntime.set_f32(3, 0.0_f32);
