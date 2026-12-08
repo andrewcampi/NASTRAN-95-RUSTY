@@ -18,6 +18,8 @@ pub struct Context {
     pub bandg: WordBuf,
     /// `COMMON /BANDS/` (11 words, used by 26 units).
     pub bands: WordBuf,
+    /// `COMMON /BLK1/` (11 words, used by 13 units).
+    pub blk1: WordBuf,
     /// `COMMON /CONDAD/` (10 words, used by 29 units).
     pub condad: WordBuf,
     /// `COMMON /CONDAS/` (5 words, used by 153 units).
@@ -44,6 +46,8 @@ pub struct Context {
     pub gpta1: WordBuf,
     /// `COMMON /LOGOUT/` (1 words, used by 15 units).
     pub logout: WordBuf,
+    /// `COMMON /MACHIN/` (6 words, used by 129 units).
+    pub machin: WordBuf,
     /// `COMMON /PACKX/` (5 words, used by 218 units).
     pub packx: WordBuf,
     /// `COMMON /SEM/` (33 words, used by 10 units).
@@ -87,6 +91,7 @@ impl Context {
             bandb: WordBuf::new(16),
             bandg: WordBuf::new(16),
             bands: WordBuf::new(16),
+            blk1: WordBuf::new(16),
             condad: WordBuf::new(16),
             condas: WordBuf::new(16),
             dbm: WordBuf::new(23),
@@ -100,6 +105,7 @@ impl Context {
             ginox: WordBuf::new(636),
             gpta1: WordBuf::new(2153),
             logout: WordBuf::new(16),
+            machin: WordBuf::new(16),
             packx: WordBuf::new(16),
             sem: WordBuf::new(33),
             system: WordBuf::new(178),
@@ -4363,6 +4369,12 @@ impl Context {
         ctx.xfiat.set_i32(1101, 0i32);
         ctx.xfiat.set_i32(1102, 0i32);
         ctx.xfiat.set_i32(1103, 0i32);
+        ctx.machin.set_i32(1, 0i32);
+        ctx.machin.set_i32(2, 0i32);
+        ctx.machin.set_i32(3, 0i32);
+        ctx.machin.set_i32(4, 0i32);
+        ctx.machin.set_i32(5, 0i32);
+        ctx.machin.set_i32(6, 0i32);
         ctx
     }
 }
