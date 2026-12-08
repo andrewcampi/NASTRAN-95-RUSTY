@@ -68,3 +68,6 @@ pub mod khrbcd;
 pub mod numtyp;
 pub mod sswtch;
 pub mod dbmalb;
+pub mod dsclos;
+pub mod dbmdia;
+pub mod dshxdd;

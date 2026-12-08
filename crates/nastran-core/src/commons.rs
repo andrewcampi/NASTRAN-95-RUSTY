@@ -24,6 +24,8 @@ pub struct Context {
     pub condas: WordBuf,
     /// `COMMON /DBM/` (23 words, used by 86 units).
     pub dbm: WordBuf,
+    /// `COMMON /DSBUFF/` (2048 words, used by 1 units).
+    pub dsbuff: WordBuf,
     /// `COMMON /DSDEVC/` (11 words, used by 85 units).
     pub dsdevc: WordBuf,
     /// `COMMON /DSIO/` (52 words, used by 85 units).
@@ -72,6 +74,7 @@ impl Context {
             condad: WordBuf::new(16),
             condas: WordBuf::new(16),
             dbm: WordBuf::new(23),
+            dsbuff: WordBuf::new(2048),
             dsdevc: WordBuf::new(16),
             dsio: WordBuf::new(52),
             dsname: WordBuf::new(1780),
