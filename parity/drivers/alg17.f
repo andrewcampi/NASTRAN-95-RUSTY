@@ -1,0 +1,102 @@
+      PROGRAM ALG1DR
+C     Auto-generated bit-exact parity driver for ALG17 (Rusty Etch).
+      INTEGER A_ISTAK
+      REAL A_PLTSZE
+      INTEGER A_ITRIG
+      REAL A_TITLE(18)
+      INTEGER A_IKDUM
+      INTEGER A_IFPLOT
+      INTEGER IDX_K
+C     ---- CASE 1 ----
+      A_ISTAK = 3
+      A_PLTSZE = -3.750000E0
+      A_ITRIG = 3
+      DO 101 IDX_K = 1, 18
+         A_TITLE(IDX_K) = 0.0E0
+  101 CONTINUE
+      A_TITLE(1) = -3.250000E0
+      A_TITLE(2) = -1.000000E0
+      A_TITLE(3) = -2.000000E0
+      A_TITLE(4) = -1.250000E0
+      A_TITLE(5) = -3.250000E0
+      A_TITLE(6) = -2.500000E0
+      A_TITLE(7) = -1.000000E0
+      A_TITLE(8) = -3.000000E0
+      A_TITLE(9) = 3.500000E0
+      A_TITLE(10) = -1.250000E0
+      A_TITLE(11) = 2.500000E0
+      A_TITLE(12) = -3.250000E0
+      A_TITLE(13) = 1.750000E0
+      A_TITLE(14) = -0.500000E0
+      A_TITLE(15) = -3.000000E0
+      A_TITLE(16) = -3.750000E0
+      A_TITLE(17) = 0.750000E0
+      A_TITLE(18) = -1.750000E0
+      A_IKDUM = 4
+      A_IFPLOT = 2
+      CALL ALG17(A_ISTAK, A_PLTSZE, A_ITRIG, A_TITLE, A_IKDUM, A_IFPLOT)
+      WRITE (6, 900) 1
+C     ---- CASE 2 ----
+      A_ISTAK = 0
+      A_PLTSZE = 0.000000E0
+      A_ITRIG = 0
+      DO 102 IDX_K = 1, 18
+         A_TITLE(IDX_K) = 0.0E0
+  102 CONTINUE
+      A_TITLE(1) = 0.000000E0
+      A_TITLE(2) = 0.000000E0
+      A_TITLE(3) = 0.000000E0
+      A_TITLE(4) = -3.000000E0
+      A_TITLE(5) = -3.000000E0
+      A_TITLE(6) = 3.000000E0
+      A_TITLE(7) = 2.000000E0
+      A_TITLE(8) = 1.500000E0
+      A_TITLE(9) = 3.750000E0
+      A_TITLE(10) = -0.250000E0
+      A_TITLE(11) = 1.250000E0
+      A_TITLE(12) = 2.000000E0
+      A_TITLE(13) = 2.500000E0
+      A_TITLE(14) = 0.750000E0
+      A_TITLE(15) = -3.750000E0
+      A_TITLE(16) = -0.250000E0
+      A_TITLE(17) = 2.250000E0
+      A_TITLE(18) = -1.000000E0
+      A_IKDUM = 0
+      A_IFPLOT = 0
+      CALL ALG17(A_ISTAK, A_PLTSZE, A_ITRIG, A_TITLE, A_IKDUM, A_IFPLOT)
+      WRITE (6, 900) 2
+C     ---- CASE 3 ----
+      A_ISTAK = -2
+      A_PLTSZE = -0.500000E0
+      A_ITRIG = -4
+      DO 103 IDX_K = 1, 18
+         A_TITLE(IDX_K) = 0.0E0
+  103 CONTINUE
+      A_TITLE(1) = -1.750000E0
+      A_TITLE(2) = -0.500000E0
+      A_TITLE(3) = 2.750000E0
+      A_TITLE(4) = 2.250000E0
+      A_TITLE(5) = 2.000000E0
+      A_TITLE(6) = -0.250000E0
+      A_TITLE(7) = 2.250000E0
+      A_TITLE(8) = -2.500000E0
+      A_TITLE(9) = -3.500000E0
+      A_TITLE(10) = -3.000000E0
+      A_TITLE(11) = 2.750000E0
+      A_TITLE(12) = -3.750000E0
+      A_TITLE(13) = -0.250000E0
+      A_TITLE(14) = 3.250000E0
+      A_TITLE(15) = 0.500000E0
+      A_TITLE(16) = -2.250000E0
+      A_TITLE(17) = -3.500000E0
+      A_TITLE(18) = 2.000000E0
+      A_IKDUM = -4
+      A_IFPLOT = -1
+      CALL ALG17(A_ISTAK, A_PLTSZE, A_ITRIG, A_TITLE, A_IKDUM, A_IFPLOT)
+      WRITE (6, 900) 3
+      STOP
+  900 FORMAT ('CASE ', I2)
+  901 FORMAT ('  ', A6, '(', I4, ')=', L1)
+  908 FORMAT ('  ', A6, '(', I4, ')=', Z8.8)
+  916 FORMAT ('  ', A6, '(', I4, ')=', Z16.16)
+      END

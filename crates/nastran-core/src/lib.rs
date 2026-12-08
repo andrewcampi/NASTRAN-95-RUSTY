@@ -14,3 +14,4 @@ pub mod dipole;
 pub mod dbmnam;
 pub mod makmcb;
 pub mod zeroc;
+pub mod alg17;
