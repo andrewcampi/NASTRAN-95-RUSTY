@@ -32,6 +32,8 @@ pub struct Context {
     pub dsio: WordBuf,
     /// `COMMON /DSNAME/` (1780 words, used by 95 units).
     pub dsname: WordBuf,
+    /// `COMMON /DSUNIT/` (220 words, used by 5 units).
+    pub dsunit: WordBuf,
     /// `COMMON /FCB/` (17 words, used by 85 units).
     pub fcb: WordBuf,
     /// `COMMON /GAS/` (6 words, used by 9 units).
@@ -58,6 +60,8 @@ pub struct Context {
     pub xfist: WordBuf,
     /// `COMMON /XLINK/` (222 words, used by 6 units).
     pub xlink: WordBuf,
+    /// `COMMON /XXFIAT/` (24 words, used by 8 units).
+    pub xxfiat: WordBuf,
     /// `COMMON /ZZZZZZ/` (14000000 words, used by 766 units).
     pub zzzzzz: WordBuf,
 }
@@ -82,6 +86,7 @@ impl Context {
             dsdevc: WordBuf::new(16),
             dsio: WordBuf::new(52),
             dsname: WordBuf::new(1780),
+            dsunit: WordBuf::new(220),
             fcb: WordBuf::new(17),
             gas: WordBuf::new(16),
             ginox: WordBuf::new(636),
@@ -95,6 +100,7 @@ impl Context {
             xfiat: WordBuf::new(1103),
             xfist: WordBuf::new(114),
             xlink: WordBuf::new(222),
+            xxfiat: WordBuf::new(24),
             zzzzzz: WordBuf::new(14000000),
         };
         // BLOCK DATA GPTABD
@@ -3218,6 +3224,30 @@ impl Context {
         ctx.xfist.set_i32(112, 168i32);
         ctx.xfist.set_i32(113, 315i32);
         ctx.xfist.set_i32(114, 201i32);
+        ctx.xxfiat.set_i32(1, 0i32);
+        ctx.xxfiat.set_i32(2, 0i32);
+        ctx.xxfiat.set_i32(3, 0i32);
+        ctx.xxfiat.set_i32(4, 0i32);
+        ctx.xxfiat.set_i32(5, 0i32);
+        ctx.xxfiat.set_i32(6, 0i32);
+        ctx.xxfiat.set_i32(7, 0i32);
+        ctx.xxfiat.set_i32(8, 0i32);
+        ctx.xxfiat.set_i32(9, 0i32);
+        ctx.xxfiat.set_i32(10, 0i32);
+        ctx.xxfiat.set_i32(11, 0i32);
+        ctx.xxfiat.set_i32(12, 0i32);
+        ctx.xxfiat.set_i32(13, 0i32);
+        ctx.xxfiat.set_i32(14, 0i32);
+        ctx.xxfiat.set_i32(15, 0i32);
+        ctx.xxfiat.set_i32(16, 0i32);
+        ctx.xxfiat.set_i32(17, 0i32);
+        ctx.xxfiat.set_i32(18, 0i32);
+        ctx.xxfiat.set_i32(19, 0i32);
+        ctx.xxfiat.set_i32(20, 0i32);
+        ctx.xxfiat.set_i32(21, 0i32);
+        ctx.xxfiat.set_i32(22, 0i32);
+        ctx.xxfiat.set_i32(23, 0i32);
+        ctx.xxfiat.set_i32(24, 0i32);
         ctx.xfiat.set_i32(1, 0i32);
         ctx.xfiat.set_i32(2, 100i32);
         ctx.xfiat.set_i32(3, 0i32);
