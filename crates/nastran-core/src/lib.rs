@@ -122,3 +122,5 @@ pub mod axloop;
 pub mod scat;
 pub mod dist;
 pub mod stack;
+pub mod bug;
+pub mod waltim;

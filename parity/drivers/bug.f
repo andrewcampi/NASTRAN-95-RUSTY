@@ -1,0 +1,330 @@
+      PROGRAM BUGDR
+C     Auto-generated bit-exact parity driver for BUG (Rusty Etch).
+      INTEGER CMN_SYSTEM(2048)
+      COMMON /SYSTEM/ CMN_SYSTEM
+      REAL A_NAME(2048)
+      INTEGER A_LOC
+      REAL A_BUF(2048)
+      INTEGER A_NWDS
+      INTEGER IDX_K, RET_ALT
+C     ---- CASE 1 ----
+      DO 101 IDX_K = 1, 2048
+         CMN_SYSTEM(IDX_K) = 0
+  101 CONTINUE
+      CMN_SYSTEM(2) = 6
+      CMN_SYSTEM(46) = 30030011
+      CMN_SYSTEM(47) = 40060022
+      CMN_SYSTEM(48) = 50090030
+      CMN_SYSTEM(49) = 20120041
+      CMN_SYSTEM(50) = 30150002
+      CMN_SYSTEM(51) = 40180010
+      CMN_SYSTEM(52) = 50210021
+      CMN_SYSTEM(53) = 20240032
+      CMN_SYSTEM(54) = 30270040
+      DO 102 IDX_K = 1, 2048
+         A_NAME(IDX_K) = 0.0E0
+  102 CONTINUE
+      A_NAME(1) = -3.000000E0
+      A_NAME(2) = 3.750000E0
+      A_NAME(3) = 1.750000E0
+      A_NAME(4) = 0.750000E0
+      A_NAME(5) = 1.500000E0
+      A_NAME(6) = 3.500000E0
+      A_NAME(7) = -0.500000E0
+      A_NAME(8) = 0.500000E0
+      A_NAME(9) = 0.750000E0
+      A_NAME(10) = -0.250000E0
+      A_NAME(11) = -2.750000E0
+      A_NAME(12) = 3.000000E0
+      A_NAME(13) = -1.500000E0
+      A_NAME(14) = -3.000000E0
+      A_NAME(15) = 1.750000E0
+      A_NAME(16) = -1.000000E0
+      A_NAME(17) = -0.750000E0
+      A_NAME(18) = 2.750000E0
+      A_NAME(19) = 0.750000E0
+      A_NAME(20) = -0.500000E0
+      A_NAME(21) = -3.750000E0
+      A_NAME(22) = -2.500000E0
+      A_NAME(23) = 2.000000E0
+      A_NAME(24) = 1.000000E0
+      A_NAME(25) = 0.750000E0
+      A_NAME(26) = 2.000000E0
+      A_NAME(27) = -0.500000E0
+      A_NAME(28) = -3.500000E0
+      A_NAME(29) = -1.750000E0
+      A_NAME(30) = 3.500000E0
+      A_NAME(31) = -3.000000E0
+      A_NAME(32) = 1.750000E0
+      A_LOC = 2
+      DO 103 IDX_K = 1, 2048
+         A_BUF(IDX_K) = 0.0E0
+  103 CONTINUE
+      A_BUF(1) = -1.000000E0
+      A_BUF(2) = 2.500000E0
+      A_BUF(3) = 1.000000E0
+      A_BUF(4) = -2.750000E0
+      A_BUF(5) = -1.500000E0
+      A_BUF(6) = -2.500000E0
+      A_BUF(7) = 1.250000E0
+      A_BUF(8) = -3.250000E0
+      A_BUF(9) = 1.250000E0
+      A_BUF(10) = -3.750000E0
+      A_BUF(11) = -0.750000E0
+      A_BUF(12) = 1.500000E0
+      A_BUF(13) = -3.750000E0
+      A_BUF(14) = 2.500000E0
+      A_BUF(15) = 1.250000E0
+      A_BUF(16) = 0.250000E0
+      A_BUF(17) = 0.500000E0
+      A_BUF(18) = 2.750000E0
+      A_BUF(19) = -3.250000E0
+      A_BUF(20) = 3.500000E0
+      A_BUF(21) = 1.750000E0
+      A_BUF(22) = 0.500000E0
+      A_BUF(23) = 2.000000E0
+      A_BUF(24) = -3.000000E0
+      A_BUF(25) = -1.500000E0
+      A_BUF(26) = 1.000000E0
+      A_BUF(27) = 0.500000E0
+      A_BUF(28) = 3.000000E0
+      A_BUF(29) = 1.750000E0
+      A_BUF(30) = -2.250000E0
+      A_BUF(31) = -3.250000E0
+      A_BUF(32) = 1.750000E0
+      A_NWDS = 2
+      CALL BUG(A_NAME, A_LOC, A_BUF, A_NWDS)
+      WRITE (6, 900) 1
+      DO 104 IDX_K = 1, 2048
+         IF (A_NAME(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'NAME', IDX_K, A_NAME(IDX_K)
+         END IF
+  104 CONTINUE
+      WRITE (6, 908) 'LOC', 1, A_LOC
+      DO 105 IDX_K = 1, 2048
+         IF (A_BUF(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'BUF', IDX_K, A_BUF(IDX_K)
+         END IF
+  105 CONTINUE
+      DO 106 IDX_K = 1, 2048
+         IF (CMN_SYSTEM(IDX_K) .NE. 0) THEN
+            WRITE (6, 908) 'SYSTEM', IDX_K, CMN_SYSTEM(IDX_K)
+         END IF
+  106 CONTINUE
+C     ---- CASE 2 ----
+      DO 107 IDX_K = 1, 2048
+         CMN_SYSTEM(IDX_K) = 0
+  107 CONTINUE
+      CMN_SYSTEM(2) = 6
+      CMN_SYSTEM(46) = 40030021
+      CMN_SYSTEM(47) = 50060032
+      CMN_SYSTEM(48) = 20090040
+      CMN_SYSTEM(49) = 30120001
+      CMN_SYSTEM(50) = 40150012
+      CMN_SYSTEM(51) = 50180020
+      CMN_SYSTEM(52) = 20210031
+      CMN_SYSTEM(53) = 30240042
+      CMN_SYSTEM(54) = 40270000
+      DO 108 IDX_K = 1, 2048
+         A_NAME(IDX_K) = 0.0E0
+  108 CONTINUE
+      A_NAME(1) = 0.000000E0
+      A_NAME(2) = 0.000000E0
+      A_NAME(3) = 0.000000E0
+      A_NAME(4) = -0.250000E0
+      A_NAME(5) = 3.500000E0
+      A_NAME(6) = -1.750000E0
+      A_NAME(7) = 1.750000E0
+      A_NAME(8) = 1.500000E0
+      A_NAME(9) = 0.250000E0
+      A_NAME(10) = -3.500000E0
+      A_NAME(11) = -3.500000E0
+      A_NAME(12) = -2.750000E0
+      A_NAME(13) = -0.250000E0
+      A_NAME(14) = -1.250000E0
+      A_NAME(15) = -3.000000E0
+      A_NAME(16) = -2.250000E0
+      A_NAME(17) = 3.000000E0
+      A_NAME(18) = 3.750000E0
+      A_NAME(19) = 0.000000E0
+      A_NAME(20) = 3.250000E0
+      A_NAME(21) = -0.750000E0
+      A_NAME(22) = -0.750000E0
+      A_NAME(23) = -2.500000E0
+      A_NAME(24) = 3.250000E0
+      A_NAME(25) = -1.000000E0
+      A_NAME(26) = 0.500000E0
+      A_NAME(27) = 3.750000E0
+      A_NAME(28) = -3.500000E0
+      A_NAME(29) = -0.750000E0
+      A_NAME(30) = -0.250000E0
+      A_NAME(31) = 2.500000E0
+      A_NAME(32) = -2.750000E0
+      A_LOC = 1
+      DO 109 IDX_K = 1, 2048
+         A_BUF(IDX_K) = 0.0E0
+  109 CONTINUE
+      A_BUF(1) = 0.000000E0
+      A_BUF(2) = 0.000000E0
+      A_BUF(3) = 0.000000E0
+      A_BUF(4) = 0.500000E0
+      A_BUF(5) = -2.000000E0
+      A_BUF(6) = 2.500000E0
+      A_BUF(7) = -2.250000E0
+      A_BUF(8) = 1.000000E0
+      A_BUF(9) = -0.750000E0
+      A_BUF(10) = -2.750000E0
+      A_BUF(11) = -0.750000E0
+      A_BUF(12) = 0.250000E0
+      A_BUF(13) = -2.000000E0
+      A_BUF(14) = 1.750000E0
+      A_BUF(15) = -3.000000E0
+      A_BUF(16) = 1.000000E0
+      A_BUF(17) = -0.750000E0
+      A_BUF(18) = -1.250000E0
+      A_BUF(19) = -3.000000E0
+      A_BUF(20) = -3.250000E0
+      A_BUF(21) = 0.500000E0
+      A_BUF(22) = 3.250000E0
+      A_BUF(23) = 3.500000E0
+      A_BUF(24) = -2.250000E0
+      A_BUF(25) = 3.500000E0
+      A_BUF(26) = -0.250000E0
+      A_BUF(27) = -1.750000E0
+      A_BUF(28) = 1.500000E0
+      A_BUF(29) = -0.250000E0
+      A_BUF(30) = 1.750000E0
+      A_BUF(31) = 2.250000E0
+      A_BUF(32) = -3.000000E0
+      A_NWDS = 1
+      CALL BUG(A_NAME, A_LOC, A_BUF, A_NWDS)
+      WRITE (6, 900) 2
+      DO 110 IDX_K = 1, 2048
+         IF (A_NAME(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'NAME', IDX_K, A_NAME(IDX_K)
+         END IF
+  110 CONTINUE
+      WRITE (6, 908) 'LOC', 1, A_LOC
+      DO 111 IDX_K = 1, 2048
+         IF (A_BUF(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'BUF', IDX_K, A_BUF(IDX_K)
+         END IF
+  111 CONTINUE
+      DO 112 IDX_K = 1, 2048
+         IF (CMN_SYSTEM(IDX_K) .NE. 0) THEN
+            WRITE (6, 908) 'SYSTEM', IDX_K, CMN_SYSTEM(IDX_K)
+         END IF
+  112 CONTINUE
+C     ---- CASE 3 ----
+      DO 113 IDX_K = 1, 2048
+         CMN_SYSTEM(IDX_K) = 0
+  113 CONTINUE
+      CMN_SYSTEM(2) = 6
+      CMN_SYSTEM(46) = 50030031
+      CMN_SYSTEM(47) = 20060042
+      CMN_SYSTEM(48) = 30090000
+      CMN_SYSTEM(49) = 40120011
+      CMN_SYSTEM(50) = 50150022
+      CMN_SYSTEM(51) = 20180030
+      CMN_SYSTEM(52) = 30210041
+      CMN_SYSTEM(53) = 40240002
+      CMN_SYSTEM(54) = 50270010
+      DO 114 IDX_K = 1, 2048
+         A_NAME(IDX_K) = 0.0E0
+  114 CONTINUE
+      A_NAME(1) = -3.750000E0
+      A_NAME(2) = 2.750000E0
+      A_NAME(3) = -2.250000E0
+      A_NAME(4) = -2.000000E0
+      A_NAME(5) = 0.750000E0
+      A_NAME(6) = -1.250000E0
+      A_NAME(7) = -0.250000E0
+      A_NAME(8) = 0.750000E0
+      A_NAME(9) = -2.750000E0
+      A_NAME(10) = 1.750000E0
+      A_NAME(11) = 0.750000E0
+      A_NAME(12) = -3.000000E0
+      A_NAME(13) = -3.250000E0
+      A_NAME(14) = -3.750000E0
+      A_NAME(15) = 0.750000E0
+      A_NAME(16) = -0.250000E0
+      A_NAME(17) = -1.000000E0
+      A_NAME(18) = -3.000000E0
+      A_NAME(19) = -1.500000E0
+      A_NAME(20) = 2.250000E0
+      A_NAME(21) = -1.750000E0
+      A_NAME(22) = 2.000000E0
+      A_NAME(23) = 0.250000E0
+      A_NAME(24) = 0.750000E0
+      A_NAME(25) = -1.000000E0
+      A_NAME(26) = -3.500000E0
+      A_NAME(27) = -2.250000E0
+      A_NAME(28) = -1.750000E0
+      A_NAME(29) = 2.000000E0
+      A_NAME(30) = 3.750000E0
+      A_NAME(31) = -3.750000E0
+      A_NAME(32) = 1.250000E0
+      A_LOC = 3
+      DO 115 IDX_K = 1, 2048
+         A_BUF(IDX_K) = 0.0E0
+  115 CONTINUE
+      A_BUF(1) = 1.250000E0
+      A_BUF(2) = 1.750000E0
+      A_BUF(3) = -1.000000E0
+      A_BUF(4) = -3.500000E0
+      A_BUF(5) = 0.500000E0
+      A_BUF(6) = 3.750000E0
+      A_BUF(7) = 1.500000E0
+      A_BUF(8) = 1.500000E0
+      A_BUF(9) = -1.750000E0
+      A_BUF(10) = -3.000000E0
+      A_BUF(11) = 3.500000E0
+      A_BUF(12) = -2.500000E0
+      A_BUF(13) = -0.500000E0
+      A_BUF(14) = -1.250000E0
+      A_BUF(15) = 3.500000E0
+      A_BUF(16) = 3.500000E0
+      A_BUF(17) = 3.750000E0
+      A_BUF(18) = -0.750000E0
+      A_BUF(19) = 2.250000E0
+      A_BUF(20) = -2.750000E0
+      A_BUF(21) = 0.250000E0
+      A_BUF(22) = -2.250000E0
+      A_BUF(23) = -0.250000E0
+      A_BUF(24) = -3.250000E0
+      A_BUF(25) = -0.250000E0
+      A_BUF(26) = 2.000000E0
+      A_BUF(27) = -2.750000E0
+      A_BUF(28) = 0.500000E0
+      A_BUF(29) = -3.500000E0
+      A_BUF(30) = -1.750000E0
+      A_BUF(31) = -2.250000E0
+      A_BUF(32) = -1.250000E0
+      A_NWDS = 1
+      CALL BUG(A_NAME, A_LOC, A_BUF, A_NWDS)
+      WRITE (6, 900) 3
+      DO 116 IDX_K = 1, 2048
+         IF (A_NAME(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'NAME', IDX_K, A_NAME(IDX_K)
+         END IF
+  116 CONTINUE
+      WRITE (6, 908) 'LOC', 1, A_LOC
+      DO 117 IDX_K = 1, 2048
+         IF (A_BUF(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'BUF', IDX_K, A_BUF(IDX_K)
+         END IF
+  117 CONTINUE
+      DO 118 IDX_K = 1, 2048
+         IF (CMN_SYSTEM(IDX_K) .NE. 0) THEN
+            WRITE (6, 908) 'SYSTEM', IDX_K, CMN_SYSTEM(IDX_K)
+         END IF
+  118 CONTINUE
+      STOP
+  900 FORMAT ('CASE ', I2)
+  901 FORMAT ('  ', A6, '(', I4, ')=', L1)
+  905 FORMAT ('  ', A6, '(', I4, ')=[', A, ']')
+  908 FORMAT ('  ', A6, '(', I4, ')=', Z8.8)
+  916 FORMAT ('  ', A6, '(', I4, ')=', Z16.16)
+  928 FORMAT ('  ', A6, '(', I4, ')=', Z8.8, ',', Z8.8)
+  936 FORMAT ('  ', A6, '(', I4, ')=', Z16.16, ',', Z16.16)
+      END

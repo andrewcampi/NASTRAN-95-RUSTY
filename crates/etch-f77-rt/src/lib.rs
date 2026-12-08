@@ -608,6 +608,13 @@ impl WordBuf {
         }
     }
 
+    /// Allocate with every word preset to `fill` (used by parity drivers to keep divisors non-zero).
+    pub fn new_filled(len_words: usize, fill: i32) -> Self {
+        Self {
+            words: vec![fill as u32; len_words],
+        }
+    }
+
     pub fn ensure_len(&mut self, len_words: usize) {
         if self.words.len() < len_words {
             self.words.resize(len_words, 0);
@@ -1810,41 +1817,62 @@ pub fn f_etime(tarray: &mut [f32]) -> f32 {
     0.0_f32
 }
 
-/// GNU Fortran `IDATE(VALUES)` intrinsic: fills `[day, month, year]` (UTC civil date).
+/// GNU Fortran `IDATE(VALUES)` intrinsic: fills `[day, month, year]`.
+///
+/// Deterministic by default (1970-01-01) so ports stay bit-comparable against the pinned oracle;
+/// set `RUSTY_REAL_CLOCK=1` to use the host's UTC civil date instead.
 pub fn f_idate(values: &mut [i32]) {
-    let secs = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_secs() as i64)
-        .unwrap_or(0);
-    // Howard Hinnant's civil-from-days algorithm (zero external deps, zero unsafe).
-    let z = secs.div_euclid(86_400) + 719_468;
-    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
-    let doe = (z - era * 146_097) as u64;
-    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
-    let y = (yoe as i64) + era * 400;
-    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
-    let mp = (5 * doy + 2) / 153;
-    let d = doy - (153 * mp + 2) / 5 + 1;
-    let m = if mp < 10 { mp + 3 } else { mp - 9 };
-    let yr = y + if m <= 2 { 1 } else { 0 };
+    if std::env::var_os("RUSTY_REAL_CLOCK").is_some() {
+        let secs = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs() as i64)
+            .unwrap_or(0);
+        // Howard Hinnant's civil-from-days algorithm (zero external deps, zero unsafe).
+        let z = secs.div_euclid(86_400) + 719_468;
+        let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+        let doe = (z - era * 146_097) as u64;
+        let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+        let y = (yoe as i64) + era * 400;
+        let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+        let mp = (5 * doy + 2) / 153;
+        let d = doy - (153 * mp + 2) / 5 + 1;
+        let m = if mp < 10 { mp + 3 } else { mp - 9 };
+        let yr = y + if m <= 2 { 1 } else { 0 };
+        if !values.is_empty() {
+            values[0] = d as i32;
+        }
+        if values.len() > 1 {
+            values[1] = m as i32;
+        }
+        if values.len() > 2 {
+            values[2] = yr as i32;
+        }
+        return;
+    }
     if !values.is_empty() {
-        values[0] = d as i32;
+        values[0] = 1;
     }
     if values.len() > 1 {
-        values[1] = m as i32;
+        values[1] = 1;
     }
     if values.len() > 2 {
-        values[2] = yr as i32;
+        values[2] = 1970;
     }
 }
 
-/// GNU Fortran `ITIME(VALUES)` intrinsic: fills `[hour, minute, second]` (UTC time of day).
+/// GNU Fortran `ITIME(VALUES)` intrinsic: fills `[hour, minute, second]`.
+///
+/// Deterministic by default (00:00:00) for reproducible parity; `RUSTY_REAL_CLOCK=1` uses the host clock.
 pub fn f_itime(values: &mut [i32]) {
-    let secs = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0);
-    let sod = (secs % 86_400) as i32;
+    let sod = if std::env::var_os("RUSTY_REAL_CLOCK").is_some() {
+        let secs = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .unwrap_or(0);
+        (secs % 86_400) as i32
+    } else {
+        0
+    };
     if !values.is_empty() {
         values[0] = sod / 3600;
     }
