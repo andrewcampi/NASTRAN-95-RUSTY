@@ -58,6 +58,14 @@ pub struct Context {
     pub sdcomx: WordBuf,
     /// `COMMON /SEM/` (33 words, used by 10 units).
     pub sem: WordBuf,
+    /// `COMMON /SFACT/` (38 words, used by 32 units).
+    pub sfact: WordBuf,
+    /// `COMMON /SMCOMX/` (81 words, used by 14 units).
+    pub smcomx: WordBuf,
+    /// `COMMON /SMCOMY/` (6 words, used by 14 units).
+    pub smcomy: WordBuf,
+    /// `COMMON /STURMX/` (6 words, used by 20 units).
+    pub sturmx: WordBuf,
     /// `COMMON /SYSTEM/` (178 words, used by 979 units).
     pub system: WordBuf,
     /// `COMMON /UD300C/` (8429 words, used by 10 units).
@@ -117,6 +125,10 @@ impl Context {
             packx: WordBuf::new(16),
             sdcomx: WordBuf::new(66),
             sem: WordBuf::new(33),
+            sfact: WordBuf::new(38),
+            smcomx: WordBuf::new(81),
+            smcomy: WordBuf::new(16),
+            sturmx: WordBuf::new(16),
             system: WordBuf::new(178),
             ud300c: WordBuf::new(8429),
             ud3prt: WordBuf::new(16),

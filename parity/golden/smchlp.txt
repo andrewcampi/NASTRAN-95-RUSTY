@@ -1,0 +1,324 @@
+
+
+ NCOL   =        2 IERROR  =        3 IVWRDS =        4 MAXNAC =        1
+ NSPILL =        2 MAXINLOP=        3 IDBASE =        4 IDBMAX =        1
+ IBUF1  =        2 IBUF2   =        3 OPNSCR =        T IOLOOP =        1
+ LASCOL =        3 KROW    =        4 KROWS  =        1 KROWN  =        0
+ KRIDX  =        0 KRIDXN  =        0 JRIDXN =        0 JROW   =        0
+ JROWS  =        0 JROWN   =        0 JRIDX  =        0 JVIDX  =        0
+ IROW1  =        0 IROWN   =        0 KFRCOL =        0 KLSCOL =        0
+ KLSROW =        0 IOL     =        0 IIL    =        0 KTYPE  =        0
+ ISKIP  =        0 INDEXV  =        0 KCOL   =        0 MAXNCOL=        0
+ MEMFRE =        0 MEMCOL1 =        0 MEMLCK =        0 MEMLAS =        0
+ MEMCOLN=        0 ISPILL  =        0 NBANDW =        0 NVTERM =        0
+
+ ISYSBF =        0 ISPREC   =        0
+
+ MBLK (INPUT MATRIX STRING BLOCK)=
+         0         0         0         0         0
+         0         0         0         0         0
+         0         0         0         0         0
+
+ MOBLK (OUTPUT MATRIX STRING BLOCK)=
+         0         0         0         0         0
+         0         0         0         0         0
+         0         0         0         0         0
+
+
+ LCORE  =        0 POWER   =        0 MINDD   =  0.00000000E+00
+ CHLSKY =        0 ISCR1   =        0
+  INPUT MATRIX MCB=
+       2       3       4       1       2       3       4
+ OUTPUT MATRIX MCB=
+       1       2       3       4       1       2       3
+CASE  1
+   SFACT(   1)=00000002
+   SFACT(   2)=00000003
+   SFACT(   3)=00000004
+   SFACT(   4)=00000001
+   SFACT(   5)=00000002
+   SFACT(   6)=00000003
+   SFACT(   7)=00000004
+   SFACT(   8)=00000001
+   SFACT(   9)=00000002
+   SFACT(  10)=00000003
+   SFACT(  11)=00000004
+   SFACT(  12)=00000001
+   SFACT(  13)=00000002
+   SFACT(  14)=00000003
+   SFACT(  15)=00000004
+   SFACT(  16)=00000001
+  SMCOMX(   1)=00000002
+  SMCOMX(   2)=00000003
+  SMCOMX(   3)=00000004
+  SMCOMX(   4)=00000001
+  SMCOMX(   5)=00000002
+  SMCOMX(   6)=00000003
+  SMCOMX(   7)=00000004
+  SMCOMX(   8)=00000001
+  SMCOMX(   9)=00000002
+  SMCOMX(  10)=00000003
+  SMCOMX(  11)=00000004
+  SMCOMX(  12)=00000001
+  SMCOMX(  13)=00000002
+  SMCOMX(  14)=00000003
+  SMCOMX(  15)=00000004
+  SMCOMX(  16)=00000001
+  SMCOMY(   1)=00000002
+  SMCOMY(   2)=00000003
+  SMCOMY(   3)=00000004
+  SMCOMY(   4)=00000001
+  SMCOMY(   5)=00000002
+  SMCOMY(   6)=00000003
+  SMCOMY(   7)=00000004
+  SMCOMY(   8)=00000001
+  SMCOMY(   9)=00000002
+  SMCOMY(  10)=00000003
+  SMCOMY(  11)=00000004
+  SMCOMY(  12)=00000001
+  SMCOMY(  13)=00000002
+  SMCOMY(  14)=00000003
+  SMCOMY(  15)=00000004
+  SMCOMY(  16)=00000001
+  STURMX(   1)=00000002
+  STURMX(   2)=00000003
+  STURMX(   3)=00000004
+  STURMX(   4)=00000001
+  STURMX(   5)=00000002
+  STURMX(   6)=00000003
+  STURMX(   7)=00000004
+  STURMX(   8)=00000001
+  STURMX(   9)=00000002
+  STURMX(  10)=00000003
+  STURMX(  11)=00000004
+  STURMX(  12)=00000001
+  STURMX(  13)=00000002
+  STURMX(  14)=00000003
+  STURMX(  15)=00000004
+  STURMX(  16)=00000001
+  SYSTEM(   2)=00000006
+  SYSTEM(  46)=01CA38BB
+  SYSTEM(  47)=02634476
+  SYSTEM(  48)=02FC502E
+  SYSTEM(  49)=013301E9
+  SYSTEM(  50)=01CC0D72
+  SYSTEM(  51)=0265192A
+  SYSTEM(  52)=02FE24E5
+  SYSTEM(  53)=0134D6A0
+  SYSTEM(  54)=01CDE258
+
+
+ NCOL   =        1 IERROR  =        2 IVWRDS =        3 MAXNAC =        4
+ NSPILL =        1 MAXINLOP=        2 IDBASE =        3 IDBMAX =        4
+ IBUF1  =        1 IBUF2   =        2 OPNSCR =        T IOLOOP =        4
+ LASCOL =        2 KROW    =        3 KROWS  =        4 KROWN  =        0
+ KRIDX  =        0 KRIDXN  =        0 JRIDXN =        0 JROW   =        0
+ JROWS  =        0 JROWN   =        0 JRIDX  =        0 JVIDX  =        0
+ IROW1  =        0 IROWN   =        0 KFRCOL =        0 KLSCOL =        0
+ KLSROW =        0 IOL     =        0 IIL    =        0 KTYPE  =        0
+ ISKIP  =        0 INDEXV  =        0 KCOL   =        0 MAXNCOL=        0
+ MEMFRE =        0 MEMCOL1 =        0 MEMLCK =        0 MEMLAS =        0
+ MEMCOLN=        0 ISPILL  =        0 NBANDW =        0 NVTERM =        0
+
+ ISYSBF =        0 ISPREC   =        0
+
+ MBLK (INPUT MATRIX STRING BLOCK)=
+         0         0         0         0         0
+         0         0         0         0         0
+         0         0         0         0         0
+
+ MOBLK (OUTPUT MATRIX STRING BLOCK)=
+         0         0         0         0         0
+         0         0         0         0         0
+         0         0         0         0         0
+
+
+ LCORE  =        0 POWER   =        0 MINDD   =  0.00000000E+00
+ CHLSKY =        0 ISCR1   =        0
+  INPUT MATRIX MCB=
+       1       2       3       4       1       2       3
+ OUTPUT MATRIX MCB=
+       4       1       2       3       4       1       2
+CASE  2
+   SFACT(   1)=00000001
+   SFACT(   2)=00000002
+   SFACT(   3)=00000003
+   SFACT(   4)=00000004
+   SFACT(   5)=00000001
+   SFACT(   6)=00000002
+   SFACT(   7)=00000003
+   SFACT(   8)=00000004
+   SFACT(   9)=00000001
+   SFACT(  10)=00000002
+   SFACT(  11)=00000003
+   SFACT(  12)=00000004
+   SFACT(  13)=00000001
+   SFACT(  14)=00000002
+   SFACT(  15)=00000003
+   SFACT(  16)=00000004
+  SMCOMX(   1)=00000001
+  SMCOMX(   2)=00000002
+  SMCOMX(   3)=00000003
+  SMCOMX(   4)=00000004
+  SMCOMX(   5)=00000001
+  SMCOMX(   6)=00000002
+  SMCOMX(   7)=00000003
+  SMCOMX(   8)=00000004
+  SMCOMX(   9)=00000001
+  SMCOMX(  10)=00000002
+  SMCOMX(  11)=00000003
+  SMCOMX(  12)=00000004
+  SMCOMX(  13)=00000001
+  SMCOMX(  14)=00000002
+  SMCOMX(  15)=00000003
+  SMCOMX(  16)=00000004
+  SMCOMY(   1)=00000001
+  SMCOMY(   2)=00000002
+  SMCOMY(   3)=00000003
+  SMCOMY(   4)=00000004
+  SMCOMY(   5)=00000001
+  SMCOMY(   6)=00000002
+  SMCOMY(   7)=00000003
+  SMCOMY(   8)=00000004
+  SMCOMY(   9)=00000001
+  SMCOMY(  10)=00000002
+  SMCOMY(  11)=00000003
+  SMCOMY(  12)=00000004
+  SMCOMY(  13)=00000001
+  SMCOMY(  14)=00000002
+  SMCOMY(  15)=00000003
+  SMCOMY(  16)=00000004
+  STURMX(   1)=00000001
+  STURMX(   2)=00000002
+  STURMX(   3)=00000003
+  STURMX(   4)=00000004
+  STURMX(   5)=00000001
+  STURMX(   6)=00000002
+  STURMX(   7)=00000003
+  STURMX(   8)=00000004
+  STURMX(   9)=00000001
+  STURMX(  10)=00000002
+  STURMX(  11)=00000003
+  STURMX(  12)=00000004
+  STURMX(  13)=00000001
+  STURMX(  14)=00000002
+  STURMX(  15)=00000003
+  STURMX(  16)=00000004
+  SYSTEM(   2)=00000006
+  SYSTEM(  46)=0262CF45
+  SYSTEM(  47)=02FBDB00
+  SYSTEM(  48)=01328CB8
+  SYSTEM(  49)=01CB9841
+  SYSTEM(  50)=0264A3FC
+  SYSTEM(  51)=02FDAFB4
+  SYSTEM(  52)=0134616F
+  SYSTEM(  53)=01CD6D2A
+  SYSTEM(  54)=026678B0
+
+
+ NCOL   =        4 IERROR  =        1 IVWRDS =        2 MAXNAC =        3
+ NSPILL =        4 MAXINLOP=        1 IDBASE =        2 IDBMAX =        3
+ IBUF1  =        4 IBUF2   =        1 OPNSCR =        T IOLOOP =        3
+ LASCOL =        1 KROW    =        2 KROWS  =        3 KROWN  =        0
+ KRIDX  =        0 KRIDXN  =        0 JRIDXN =        0 JROW   =        0
+ JROWS  =        0 JROWN   =        0 JRIDX  =        0 JVIDX  =        0
+ IROW1  =        0 IROWN   =        0 KFRCOL =        0 KLSCOL =        0
+ KLSROW =        0 IOL     =        0 IIL    =        0 KTYPE  =        0
+ ISKIP  =        0 INDEXV  =        0 KCOL   =        0 MAXNCOL=        0
+ MEMFRE =        0 MEMCOL1 =        0 MEMLCK =        0 MEMLAS =        0
+ MEMCOLN=        0 ISPILL  =        0 NBANDW =        0 NVTERM =        0
+
+ ISYSBF =        0 ISPREC   =        0
+
+ MBLK (INPUT MATRIX STRING BLOCK)=
+         0         0         0         0         0
+         0         0         0         0         0
+         0         0         0         0         0
+
+ MOBLK (OUTPUT MATRIX STRING BLOCK)=
+         0         0         0         0         0
+         0         0         0         0         0
+         0         0         0         0         0
+
+
+ LCORE  =        0 POWER   =        0 MINDD   =  0.00000000E+00
+ CHLSKY =        0 ISCR1   =        0
+  INPUT MATRIX MCB=
+       4       1       2       3       4       1       2
+ OUTPUT MATRIX MCB=
+       3       4       1       2       3       4       1
+CASE  3
+   SFACT(   1)=00000004
+   SFACT(   2)=00000001
+   SFACT(   3)=00000002
+   SFACT(   4)=00000003
+   SFACT(   5)=00000004
+   SFACT(   6)=00000001
+   SFACT(   7)=00000002
+   SFACT(   8)=00000003
+   SFACT(   9)=00000004
+   SFACT(  10)=00000001
+   SFACT(  11)=00000002
+   SFACT(  12)=00000003
+   SFACT(  13)=00000004
+   SFACT(  14)=00000001
+   SFACT(  15)=00000002
+   SFACT(  16)=00000003
+  SMCOMX(   1)=00000004
+  SMCOMX(   2)=00000001
+  SMCOMX(   3)=00000002
+  SMCOMX(   4)=00000003
+  SMCOMX(   5)=00000004
+  SMCOMX(   6)=00000001
+  SMCOMX(   7)=00000002
+  SMCOMX(   8)=00000003
+  SMCOMX(   9)=00000004
+  SMCOMX(  10)=00000001
+  SMCOMX(  11)=00000002
+  SMCOMX(  12)=00000003
+  SMCOMX(  13)=00000004
+  SMCOMX(  14)=00000001
+  SMCOMX(  15)=00000002
+  SMCOMX(  16)=00000003
+  SMCOMY(   1)=00000004
+  SMCOMY(   2)=00000001
+  SMCOMY(   3)=00000002
+  SMCOMY(   4)=00000003
+  SMCOMY(   5)=00000004
+  SMCOMY(   6)=00000001
+  SMCOMY(   7)=00000002
+  SMCOMY(   8)=00000003
+  SMCOMY(   9)=00000004
+  SMCOMY(  10)=00000001
+  SMCOMY(  11)=00000002
+  SMCOMY(  12)=00000003
+  SMCOMY(  13)=00000004
+  SMCOMY(  14)=00000001
+  SMCOMY(  15)=00000002
+  SMCOMY(  16)=00000003
+  STURMX(   1)=00000004
+  STURMX(   2)=00000001
+  STURMX(   3)=00000002
+  STURMX(   4)=00000003
+  STURMX(   5)=00000004
+  STURMX(   6)=00000001
+  STURMX(   7)=00000002
+  STURMX(   8)=00000003
+  STURMX(   9)=00000004
+  STURMX(  10)=00000001
+  STURMX(  11)=00000002
+  STURMX(  12)=00000003
+  STURMX(  13)=00000004
+  STURMX(  14)=00000001
+  STURMX(  15)=00000002
+  STURMX(  16)=00000003
+  SYSTEM(   2)=00000006
+  SYSTEM(  46)=02FB65CF
+  SYSTEM(  47)=0132178A
+  SYSTEM(  48)=01CB2310
+  SYSTEM(  49)=02642ECB
+  SYSTEM(  50)=02FD3A86
+  SYSTEM(  51)=0133EC3E
+  SYSTEM(  52)=01CCF7F9
+  SYSTEM(  53)=02660382
+  SYSTEM(  54)=02FF0F3A
