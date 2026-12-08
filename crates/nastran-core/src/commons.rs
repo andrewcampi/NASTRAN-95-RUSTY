@@ -8,6 +8,10 @@ use etch_f77_rt::WordBuf;
 
 #[derive(Clone, Debug)]
 pub struct Context {
+    /// `COMMON /CONDAD/` (10 words, used by 29 units).
+    pub condad: WordBuf,
+    /// `COMMON /CONDAS/` (5 words, used by 153 units).
+    pub condas: WordBuf,
     /// `COMMON /GPTA1/` (2153 words, used by 55 units).
     pub gpta1: WordBuf,
     /// `COMMON /SYSTEM/` (178 words, used by 965 units).
@@ -27,6 +31,8 @@ impl Default for Context {
 impl Context {
     pub fn new() -> Self {
         let mut ctx = Self {
+            condad: WordBuf::new(16),
+            condas: WordBuf::new(16),
             gpta1: WordBuf::new(2153),
             system: WordBuf::new(178),
             xfiat: WordBuf::new(1103),
