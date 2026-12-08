@@ -132,3 +132,6 @@ pub mod ifte2;
 pub mod maskn;
 pub mod bishel;
 pub mod dvmag;
+pub mod gridip;
+pub mod sxloop;
+pub mod cdetm2;
