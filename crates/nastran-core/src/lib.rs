@@ -87,3 +87,5 @@ pub mod akappa;
 pub mod akp2;
 pub mod alamda;
 pub mod int2a8;
+pub mod alg16;
+pub mod alg06;
