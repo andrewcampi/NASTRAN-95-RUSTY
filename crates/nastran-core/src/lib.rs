@@ -31,3 +31,6 @@ pub mod alg01;
 pub mod alg29;
 pub mod alg5;
 pub mod alg30;
+pub mod bisloc;
+pub mod ai;
+pub mod alg7;
