@@ -48,6 +48,8 @@ pub struct Context {
     pub logout: WordBuf,
     /// `COMMON /MACHIN/` (6 words, used by 129 units).
     pub machin: WordBuf,
+    /// `COMMON /MBOXC/` (30 words, used by 10 units).
+    pub mboxc: WordBuf,
     /// `COMMON /PACKX/` (5 words, used by 218 units).
     pub packx: WordBuf,
     /// `COMMON /SEM/` (33 words, used by 10 units).
@@ -106,6 +108,7 @@ impl Context {
             gpta1: WordBuf::new(2153),
             logout: WordBuf::new(16),
             machin: WordBuf::new(16),
+            mboxc: WordBuf::new(30),
             packx: WordBuf::new(16),
             sem: WordBuf::new(33),
             system: WordBuf::new(178),

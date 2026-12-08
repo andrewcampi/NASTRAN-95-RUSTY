@@ -101,3 +101,5 @@ pub mod dsiodd;
 pub mod alg04;
 pub mod alg05;
 pub mod alg25;
+pub mod mbplot;
+pub mod stpbg;
