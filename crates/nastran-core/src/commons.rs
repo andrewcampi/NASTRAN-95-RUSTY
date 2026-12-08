@@ -50,8 +50,12 @@ pub struct Context {
     pub machin: WordBuf,
     /// `COMMON /MBOXC/` (30 words, used by 10 units).
     pub mboxc: WordBuf,
+    /// `COMMON /NTIME/` (24 words, used by 16 units).
+    pub ntime: WordBuf,
     /// `COMMON /PACKX/` (5 words, used by 218 units).
     pub packx: WordBuf,
+    /// `COMMON /SDCOMX/` (66 words, used by 6 units).
+    pub sdcomx: WordBuf,
     /// `COMMON /SEM/` (33 words, used by 10 units).
     pub sem: WordBuf,
     /// `COMMON /SYSTEM/` (178 words, used by 979 units).
@@ -109,7 +113,9 @@ impl Context {
             logout: WordBuf::new(16),
             machin: WordBuf::new(16),
             mboxc: WordBuf::new(30),
+            ntime: WordBuf::new(24),
             packx: WordBuf::new(16),
+            sdcomx: WordBuf::new(66),
             sem: WordBuf::new(33),
             system: WordBuf::new(178),
             ud300c: WordBuf::new(8429),
@@ -2699,6 +2705,30 @@ impl Context {
         ctx.ginox.set_i32(634, 0i32);
         ctx.ginox.set_i32(635, 0i32);
         ctx.ginox.set_i32(636, 0i32);
+        ctx.ntime.set_i32(1, 16i32);
+        ctx.ntime.set_f32(2, 0.0_f32);
+        ctx.ntime.set_f32(3, 0.0_f32);
+        ctx.ntime.set_f32(4, 0.0_f32);
+        ctx.ntime.set_f32(5, 0.0_f32);
+        ctx.ntime.set_f32(6, 0.0_f32);
+        ctx.ntime.set_f32(7, 0.0_f32);
+        ctx.ntime.set_f32(8, 0.0_f32);
+        ctx.ntime.set_f32(9, 0.0_f32);
+        ctx.ntime.set_f32(10, 0.0_f32);
+        ctx.ntime.set_f32(11, 0.0_f32);
+        ctx.ntime.set_f32(12, 0.0_f32);
+        ctx.ntime.set_f32(13, 0.0_f32);
+        ctx.ntime.set_f32(14, 0.0_f32);
+        ctx.ntime.set_f32(15, 0.0_f32);
+        ctx.ntime.set_f32(16, 0.0_f32);
+        ctx.ntime.set_f32(17, 0.0_f32);
+        ctx.ntime.set_f32(18, 0.0_f32);
+        ctx.ntime.set_f32(19, 0.0_f32);
+        ctx.ntime.set_f32(20, 0.0_f32);
+        ctx.ntime.set_f32(21, 0.0_f32);
+        ctx.ntime.set_f32(22, 0.0_f32);
+        ctx.ntime.set_f32(23, 0.0_f32);
+        ctx.ntime.set_f32(24, 0.0_f32);
         ctx.xlink.set_i32(1, 220i32);
         ctx.xlink.set_i32(2, 15i32);
         ctx.xlink.set_i32(3, 0i32);
