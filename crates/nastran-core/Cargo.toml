@@ -1,0 +1,7 @@
+[package]
+name = "nastran-core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+etch-f77-rt = { path = "../../crates/etch-f77-rt" }
