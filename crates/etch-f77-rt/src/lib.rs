@@ -538,6 +538,77 @@ impl WordBuf {
         self.words[idx] = bits as u32;
         self.words[idx + 1] = (bits >> 32) as u32;
     }
+
+    #[inline]
+    pub fn get_bool(&self, word_1based: i32) -> bool {
+        self.get_i32(word_1based) != 0
+    }
+
+    #[inline]
+    pub fn set_bool(&mut self, word_1based: i32, val: bool) {
+        self.set_i32(word_1based, if val { 1 } else { 0 });
+    }
+}
+
+/// NASTRAN / Fortran bitwise helpers matching gfortran 32-bit `INTEGER` semantics.
+#[inline]
+pub fn andf(a: i32, b: i32) -> i32 {
+    a & b
+}
+
+#[inline]
+pub fn orf(a: i32, b: i32) -> i32 {
+    a | b
+}
+
+#[inline]
+pub fn ieor(a: i32, b: i32) -> i32 {
+    a ^ b
+}
+
+#[inline]
+pub fn complf(a: i32) -> i32 {
+    !a
+}
+
+#[inline]
+pub fn lshift(a: i32, n: i32) -> i32 {
+    if n <= 0 { a } else if n >= 32 { 0 } else { ((a as u32) << (n as u32)) as i32 }
+}
+
+#[inline]
+pub fn rshift(a: i32, n: i32) -> i32 {
+    if n <= 0 { a } else if n >= 32 { 0 } else { ((a as u32) >> (n as u32)) as i32 }
+}
+
+#[inline]
+pub fn ishft(a: i32, n: i32) -> i32 {
+    if n >= 0 { lshift(a, n) } else { rshift(a, -n) }
+}
+
+#[inline]
+pub fn f_amod(a: f32, p: f32) -> f32 {
+    a % p
+}
+
+#[inline]
+pub fn f_dmod(a: f64, p: f64) -> f64 {
+    a % p
+}
+
+#[inline]
+pub fn f_dim(a: f32, b: f32) -> f32 {
+    if a > b { a - b } else { 0.0 }
+}
+
+#[inline]
+pub fn f_ddim(a: f64, b: f64) -> f64 {
+    if a > b { a - b } else { 0.0 }
+}
+
+#[inline]
+pub fn f_idim(a: i32, b: i32) -> i32 {
+    if a > b { a - b } else { 0 }
 }
 
 /// Fortran integer exponentiation (`base ** exp`) with exact i32 semantics.

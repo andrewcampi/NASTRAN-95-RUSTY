@@ -11,3 +11,6 @@ pub mod csqrtx;
 pub mod curvps;
 pub mod dapoly;
 pub mod dipole;
+pub mod dbmnam;
+pub mod makmcb;
+pub mod zeroc;
