@@ -145,3 +145,7 @@ pub mod cifsdd;
 pub mod dsinqr;
 pub mod itcode;
 pub mod ittype;
+pub mod eqscod;
+pub mod intlst;
+pub mod mpy3p;
+pub mod inverd;

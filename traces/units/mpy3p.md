@@ -1,0 +1,59 @@
+# Rusty Unit Trace: `MPY3P` (`vendor/nastran95/mis/mpy3p.f`)
+
+- **Engine**: Rusty (deterministic Fortran-to-Rust Etch)
+- **Recorded**: `2026-12-08T21:37:18Z`
+- **Steps**: 13
+
+## Reasoning Log
+
+### 1. `[ANALYZE]` select_unit · `mpy3p`
+
+Inspecting `vendor/nastran95/mis/mpy3p.f`. Selecting `MPY3P` next because it has no unresolved callees — clean leaf boundary. It accesses COMMON blocks `/MPY3CP/`, `/MPY3TL/`.
+
+### 2. `[MEMORY]` common_binding
+
+Bound `COMMON /MPY3CP/` (ITRL, ICORE, N, NCB, M, DUM1, ZPNTRS, LAEND, DUM2, KA, KB; 42 words). Different routines declare this block with different member names/shapes, so I am binding it through a unified word-slice view.
+
+### 3. `[MEMORY]` common_binding
+
+Bound `COMMON /MPY3TL/` (FILEA, FILEB, FILEE, FILEC, SCR1, SCR2, SCR, LKORE, CODE, PREC, LCORE, SCR3, BUF1, BUF2, BUF3, BUF4, E; 47 words). Different routines declare this block with different member names/shapes, so I am binding it through a unified word-slice view.
+
+### 4. `[MEMORY]` equivalence_lowered
+
+Lowered 1 local `EQUIVALENCE` group(s) (2 aliased symbols) to zero-`unsafe` `WordBuf` storage.
+
+### 5. `[CFG]` strategy_state_machine
+
+Control flow (16 GO TOs, 12 labels) contains cross-block jumps. Emitting a clean, explicit label dispatcher (`match __label`) to guarantee 100% identical execution paths without altering branch semantics.
+
+### 6. `[CFG]` lift_do_loop · Fortran L43
+
+Lifted Fortran `DO 90 L = 1, N, 1` to an explicit `while` loop preserving Fortran 77 trip-count and post-loop induction variable value.
+
+### 7. `[CFG]` lift_do_loop · Fortran L61
+
+Lifted Fortran `DO 30 LL = L1, N, 1` to an explicit `while` loop preserving Fortran 77 trip-count and post-loop induction variable value.
+
+### 8. `[CFG]` lift_do_loop · Fortran L72
+
+Lifted Fortran `DO 70 I = I1, I2, 1` to an explicit `while` loop preserving Fortran 77 trip-count and post-loop induction variable value.
+
+### 9. `[CFG]` lift_do_loop · Fortran L80
+
+Lifted Fortran `DO 85 I = I1, I2, 1` to an explicit `while` loop preserving Fortran 77 trip-count and post-loop induction variable value.
+
+### 10. `[CFG]` lift_do_loop · Fortran L94
+
+Lifted Fortran `DO 130 I = 1, N, 1` to an explicit `while` loop preserving Fortran 77 trip-count and post-loop induction variable value.
+
+### 11. `[CFG]` lift_do_loop · Fortran L104
+
+Lifted Fortran `DO 150 I = 1, N, 1` to an explicit `while` loop preserving Fortran 77 trip-count and post-loop induction variable value.
+
+### 12. `[ORACLE]` synthesize_driver · `mpy3p`
+
+Synthesized deterministic 3-case bit-exact Fortran driver `parity/drivers/mpy3p.f` and matching Rust parity test.
+
+### 13. `[ORACLE]` golden_captured
+
+Captured oracle golden `parity/golden/mpy3p.txt` from pinned `vendor/nastran95/mis/mpy3p.f`.
