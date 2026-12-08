@@ -124,3 +124,4 @@ pub mod dist;
 pub mod stack;
 pub mod bug;
 pub mod waltim;
+pub mod sort;
