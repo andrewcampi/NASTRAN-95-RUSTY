@@ -82,3 +82,7 @@ pub mod dsxfsz;
 pub mod dbmlbk;
 pub mod dsmsg1;
 pub mod dsupkc;
+pub mod invers;
+pub mod akappa;
+pub mod akp2;
+pub mod alamda;
