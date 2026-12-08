@@ -1,0 +1,9 @@
+CASE  1
+      RP(   1)=3F7AB600
+      CP(   1)=3E288BC0
+CASE  2
+      RP(   1)=3F7AB600
+      CP(   1)=BE288BC0
+CASE  3
+      RP(   1)=3F7EAB60
+      CP(   1)=BDAA2240

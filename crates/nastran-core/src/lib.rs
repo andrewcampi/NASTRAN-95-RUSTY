@@ -127,3 +127,8 @@ pub mod waltim;
 pub mod sort;
 pub mod sortdg;
 pub mod piklvl;
+pub mod mpyl;
+pub mod ifte2;
+pub mod maskn;
+pub mod bishel;
+pub mod dvmag;
