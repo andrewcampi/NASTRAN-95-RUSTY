@@ -57,3 +57,8 @@ pub mod arrm;
 pub mod maxdgr;
 pub mod mindeg;
 pub mod rsetup;
+pub mod loglog;
+pub mod encode;
+pub mod geloop;
+pub mod bislc2;
+pub mod dadotb;
