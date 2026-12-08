@@ -1,0 +1,253 @@
+      PROGRAM SMCCDR
+C     Auto-generated bit-exact parity driver for SMCCRD (Rusty Etch).
+      DOUBLE PRECISION A_DTEMP(2048)
+      DOUBLE PRECISION A_ZIL(2048)
+      INTEGER A_ILIM
+      DOUBLE PRECISION A_ZOL
+      INTEGER IDX_K, RET_ALT
+C     ---- CASE 1 ----
+      DO 101 IDX_K = 1, 2048
+         A_DTEMP(IDX_K) = 0.0D0
+  101 CONTINUE
+      A_DTEMP(1) = 0.250000D0
+      A_DTEMP(2) = 2.750000D0
+      A_DTEMP(3) = -1.750000D0
+      A_DTEMP(4) = 0.750000D0
+      A_DTEMP(5) = 0.500000D0
+      A_DTEMP(6) = 0.250000D0
+      A_DTEMP(7) = 1.250000D0
+      A_DTEMP(8) = 1.000000D0
+      A_DTEMP(9) = 3.000000D0
+      A_DTEMP(10) = -0.250000D0
+      A_DTEMP(11) = -2.500000D0
+      A_DTEMP(12) = -3.250000D0
+      A_DTEMP(13) = -0.750000D0
+      A_DTEMP(14) = -1.000000D0
+      A_DTEMP(15) = -1.000000D0
+      A_DTEMP(16) = 0.250000D0
+      A_DTEMP(17) = 1.750000D0
+      A_DTEMP(18) = -1.750000D0
+      A_DTEMP(19) = 0.250000D0
+      A_DTEMP(20) = 2.250000D0
+      A_DTEMP(21) = 1.250000D0
+      A_DTEMP(22) = -0.500000D0
+      A_DTEMP(23) = -2.000000D0
+      A_DTEMP(24) = 0.750000D0
+      A_DTEMP(25) = 1.500000D0
+      A_DTEMP(26) = -3.000000D0
+      A_DTEMP(27) = -0.750000D0
+      A_DTEMP(28) = -2.500000D0
+      A_DTEMP(29) = 1.750000D0
+      A_DTEMP(30) = -0.250000D0
+      A_DTEMP(31) = -1.250000D0
+      A_DTEMP(32) = 3.500000D0
+      DO 102 IDX_K = 1, 2048
+         A_ZIL(IDX_K) = 0.0D0
+  102 CONTINUE
+      A_ZIL(1) = 2.750000D0
+      A_ZIL(2) = 0.250000D0
+      A_ZIL(3) = 1.750000D0
+      A_ZIL(4) = -0.750000D0
+      A_ZIL(5) = -1.000000D0
+      A_ZIL(6) = -0.250000D0
+      A_ZIL(7) = 1.250000D0
+      A_ZIL(8) = 1.500000D0
+      A_ZIL(9) = -3.250000D0
+      A_ZIL(10) = 3.250000D0
+      A_ZIL(11) = -2.750000D0
+      A_ZIL(12) = -1.250000D0
+      A_ZIL(13) = 2.250000D0
+      A_ZIL(14) = 0.750000D0
+      A_ZIL(15) = -2.250000D0
+      A_ZIL(16) = 2.750000D0
+      A_ZIL(17) = 1.000000D0
+      A_ZIL(18) = -1.500000D0
+      A_ZIL(19) = -3.500000D0
+      A_ZIL(20) = 3.000000D0
+      A_ZIL(21) = -0.750000D0
+      A_ZIL(22) = -3.000000D0
+      A_ZIL(23) = -3.250000D0
+      A_ZIL(24) = 0.750000D0
+      A_ZIL(25) = -1.500000D0
+      A_ZIL(26) = -1.250000D0
+      A_ZIL(27) = 3.250000D0
+      A_ZIL(28) = -0.250000D0
+      A_ZIL(29) = 3.250000D0
+      A_ZIL(30) = -1.500000D0
+      A_ZIL(31) = -1.250000D0
+      A_ZIL(32) = 0.750000D0
+      A_ILIM = 2
+      A_ZOL = 0.250000D0
+      CALL SMCCRD(A_DTEMP, A_ZIL, A_ILIM, A_ZOL)
+      WRITE (6, 900) 1
+      DO 103 IDX_K = 1, 2048
+         IF (A_DTEMP(IDX_K) .NE. 0.0D0) THEN
+            WRITE (6, 916) 'DTEMP', IDX_K, A_DTEMP(IDX_K)
+         END IF
+  103 CONTINUE
+C     ---- CASE 2 ----
+      DO 104 IDX_K = 1, 2048
+         A_DTEMP(IDX_K) = 0.0D0
+  104 CONTINUE
+      A_DTEMP(1) = 0.000000D0
+      A_DTEMP(2) = 0.000000D0
+      A_DTEMP(3) = 0.000000D0
+      A_DTEMP(4) = 2.000000D0
+      A_DTEMP(5) = -3.250000D0
+      A_DTEMP(6) = 1.250000D0
+      A_DTEMP(7) = 3.250000D0
+      A_DTEMP(8) = 0.250000D0
+      A_DTEMP(9) = 0.250000D0
+      A_DTEMP(10) = -1.750000D0
+      A_DTEMP(11) = 1.250000D0
+      A_DTEMP(12) = 2.500000D0
+      A_DTEMP(13) = -2.500000D0
+      A_DTEMP(14) = -3.500000D0
+      A_DTEMP(15) = -3.000000D0
+      A_DTEMP(16) = 3.750000D0
+      A_DTEMP(17) = -1.000000D0
+      A_DTEMP(18) = -1.750000D0
+      A_DTEMP(19) = -1.750000D0
+      A_DTEMP(20) = -3.250000D0
+      A_DTEMP(21) = 0.750000D0
+      A_DTEMP(22) = 3.750000D0
+      A_DTEMP(23) = 2.000000D0
+      A_DTEMP(24) = -3.500000D0
+      A_DTEMP(25) = -2.500000D0
+      A_DTEMP(26) = 1.750000D0
+      A_DTEMP(27) = 3.250000D0
+      A_DTEMP(28) = -1.000000D0
+      A_DTEMP(29) = -3.250000D0
+      A_DTEMP(30) = -2.500000D0
+      A_DTEMP(31) = -2.750000D0
+      A_DTEMP(32) = -2.500000D0
+      DO 105 IDX_K = 1, 2048
+         A_ZIL(IDX_K) = 0.0D0
+  105 CONTINUE
+      A_ZIL(1) = 0.000000D0
+      A_ZIL(2) = 0.000000D0
+      A_ZIL(3) = 0.000000D0
+      A_ZIL(4) = -1.000000D0
+      A_ZIL(5) = 2.750000D0
+      A_ZIL(6) = 2.500000D0
+      A_ZIL(7) = -2.250000D0
+      A_ZIL(8) = -2.250000D0
+      A_ZIL(9) = 1.500000D0
+      A_ZIL(10) = -0.500000D0
+      A_ZIL(11) = 2.750000D0
+      A_ZIL(12) = 0.000000D0
+      A_ZIL(13) = 3.500000D0
+      A_ZIL(14) = -3.500000D0
+      A_ZIL(15) = -0.250000D0
+      A_ZIL(16) = 0.500000D0
+      A_ZIL(17) = 0.000000D0
+      A_ZIL(18) = -1.250000D0
+      A_ZIL(19) = -2.750000D0
+      A_ZIL(20) = 3.000000D0
+      A_ZIL(21) = 3.000000D0
+      A_ZIL(22) = 0.750000D0
+      A_ZIL(23) = 0.500000D0
+      A_ZIL(24) = -2.250000D0
+      A_ZIL(25) = 1.000000D0
+      A_ZIL(26) = 3.250000D0
+      A_ZIL(27) = -1.750000D0
+      A_ZIL(28) = 2.500000D0
+      A_ZIL(29) = -2.500000D0
+      A_ZIL(30) = -1.000000D0
+      A_ZIL(31) = 2.750000D0
+      A_ZIL(32) = -1.500000D0
+      A_ILIM = 1
+      A_ZOL = 3.750000D0
+      CALL SMCCRD(A_DTEMP, A_ZIL, A_ILIM, A_ZOL)
+      WRITE (6, 900) 2
+      DO 106 IDX_K = 1, 2048
+         IF (A_DTEMP(IDX_K) .NE. 0.0D0) THEN
+            WRITE (6, 916) 'DTEMP', IDX_K, A_DTEMP(IDX_K)
+         END IF
+  106 CONTINUE
+C     ---- CASE 3 ----
+      DO 107 IDX_K = 1, 2048
+         A_DTEMP(IDX_K) = 0.0D0
+  107 CONTINUE
+      A_DTEMP(1) = -0.750000D0
+      A_DTEMP(2) = -2.500000D0
+      A_DTEMP(3) = -1.000000D0
+      A_DTEMP(4) = -3.000000D0
+      A_DTEMP(5) = -3.000000D0
+      A_DTEMP(6) = 3.250000D0
+      A_DTEMP(7) = 0.750000D0
+      A_DTEMP(8) = 1.250000D0
+      A_DTEMP(9) = -0.500000D0
+      A_DTEMP(10) = -1.000000D0
+      A_DTEMP(11) = -2.500000D0
+      A_DTEMP(12) = 1.500000D0
+      A_DTEMP(13) = 3.500000D0
+      A_DTEMP(14) = 2.250000D0
+      A_DTEMP(15) = 0.750000D0
+      A_DTEMP(16) = -1.750000D0
+      A_DTEMP(17) = -2.000000D0
+      A_DTEMP(18) = -2.250000D0
+      A_DTEMP(19) = -3.750000D0
+      A_DTEMP(20) = -1.500000D0
+      A_DTEMP(21) = -0.500000D0
+      A_DTEMP(22) = 1.000000D0
+      A_DTEMP(23) = -3.500000D0
+      A_DTEMP(24) = -3.250000D0
+      A_DTEMP(25) = -2.000000D0
+      A_DTEMP(26) = 3.750000D0
+      A_DTEMP(27) = 2.500000D0
+      A_DTEMP(28) = -1.000000D0
+      A_DTEMP(29) = -2.750000D0
+      A_DTEMP(30) = 0.750000D0
+      A_DTEMP(31) = -0.500000D0
+      A_DTEMP(32) = 0.500000D0
+      DO 108 IDX_K = 1, 2048
+         A_ZIL(IDX_K) = 0.0D0
+  108 CONTINUE
+      A_ZIL(1) = -3.250000D0
+      A_ZIL(2) = -2.750000D0
+      A_ZIL(3) = 2.750000D0
+      A_ZIL(4) = -1.750000D0
+      A_ZIL(5) = 3.250000D0
+      A_ZIL(6) = -2.250000D0
+      A_ZIL(7) = 3.250000D0
+      A_ZIL(8) = -1.250000D0
+      A_ZIL(9) = -1.750000D0
+      A_ZIL(10) = 3.250000D0
+      A_ZIL(11) = -3.500000D0
+      A_ZIL(12) = -2.750000D0
+      A_ZIL(13) = -3.750000D0
+      A_ZIL(14) = 3.250000D0
+      A_ZIL(15) = -2.000000D0
+      A_ZIL(16) = 2.250000D0
+      A_ZIL(17) = 2.000000D0
+      A_ZIL(18) = -0.500000D0
+      A_ZIL(19) = -0.250000D0
+      A_ZIL(20) = 2.000000D0
+      A_ZIL(21) = 1.250000D0
+      A_ZIL(22) = 1.500000D0
+      A_ZIL(23) = 2.250000D0
+      A_ZIL(24) = 1.500000D0
+      A_ZIL(25) = 3.000000D0
+      A_ZIL(26) = -1.250000D0
+      A_ZIL(27) = -1.750000D0
+      A_ZIL(28) = 1.000000D0
+      A_ZIL(29) = -1.250000D0
+      A_ZIL(30) = -0.250000D0
+      A_ZIL(31) = -2.000000D0
+      A_ZIL(32) = 1.000000D0
+      A_ILIM = 1
+      A_ZOL = 1.000000D0
+      CALL SMCCRD(A_DTEMP, A_ZIL, A_ILIM, A_ZOL)
+      WRITE (6, 900) 3
+      DO 109 IDX_K = 1, 2048
+         IF (A_DTEMP(IDX_K) .NE. 0.0D0) THEN
+            WRITE (6, 916) 'DTEMP', IDX_K, A_DTEMP(IDX_K)
+         END IF
+  109 CONTINUE
+      STOP
+  900 FORMAT ('CASE ', I2)
+  901 FORMAT ('  ', A6, '(', I4, ')=', L1)
+  908 FORMAT ('  ', A6, '(', I4, ')=', Z8.8)
+  916 FORMAT ('  ', A6, '(', I4, ')=', Z16.16)
+      END
