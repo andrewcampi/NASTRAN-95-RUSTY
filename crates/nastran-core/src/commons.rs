@@ -24,6 +24,8 @@ pub struct Context {
     pub blank: WordBuf,
     /// `COMMON /BLK1/` (11 words, used by 13 units).
     pub blk1: WordBuf,
+    /// `COMMON /CMBFND/` (3 words, used by 9 units).
+    pub cmbfnd: WordBuf,
     /// `COMMON /CONDAD/` (10 words, used by 29 units).
     pub condad: WordBuf,
     /// `COMMON /CONDAS/` (5 words, used by 153 units).
@@ -116,6 +118,7 @@ impl Context {
             bands: WordBuf::new(16),
             blank: WordBuf::new(116),
             blk1: WordBuf::new(16),
+            cmbfnd: WordBuf::new(16),
             condad: WordBuf::new(16),
             condas: WordBuf::new(16),
             dbm: WordBuf::new(23),
