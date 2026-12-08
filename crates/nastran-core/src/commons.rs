@@ -8,6 +8,8 @@ use etch_f77_rt::WordBuf;
 
 #[derive(Clone, Debug)]
 pub struct Context {
+    /// `COMMON /BANDS/` (11 words, used by 26 units).
+    pub bands: WordBuf,
     /// `COMMON /CONDAD/` (10 words, used by 29 units).
     pub condad: WordBuf,
     /// `COMMON /CONDAS/` (5 words, used by 153 units).
@@ -39,6 +41,7 @@ impl Default for Context {
 impl Context {
     pub fn new() -> Self {
         let mut ctx = Self {
+            bands: WordBuf::new(16),
             condad: WordBuf::new(16),
             condas: WordBuf::new(16),
             gas: WordBuf::new(16),

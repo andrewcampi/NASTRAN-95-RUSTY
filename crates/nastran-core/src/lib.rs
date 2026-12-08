@@ -54,3 +54,4 @@ pub mod iapd;
 pub mod apdoe;
 pub mod area;
 pub mod arrm;
+pub mod maxdgr;
