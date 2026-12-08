@@ -44,6 +44,8 @@ pub struct Context {
     pub gpta1: WordBuf,
     /// `COMMON /LOGOUT/` (1 words, used by 15 units).
     pub logout: WordBuf,
+    /// `COMMON /PACKX/` (5 words, used by 218 units).
+    pub packx: WordBuf,
     /// `COMMON /SEM/` (33 words, used by 10 units).
     pub sem: WordBuf,
     /// `COMMON /SYSTEM/` (178 words, used by 979 units).
@@ -52,6 +54,8 @@ pub struct Context {
     pub ud300c: WordBuf,
     /// `COMMON /UD3PRT/` (3 words, used by 9 units).
     pub ud3prt: WordBuf,
+    /// `COMMON /UNPAKX/` (4 words, used by 209 units).
+    pub unpakx: WordBuf,
     /// `COMMON /UPAGE/` (2 words, used by 2 units).
     pub upage: WordBuf,
     /// `COMMON /XFIAT/` (1103 words, used by 34 units).
@@ -62,6 +66,10 @@ pub struct Context {
     pub xlink: WordBuf,
     /// `COMMON /XXFIAT/` (24 words, used by 8 units).
     pub xxfiat: WordBuf,
+    /// `COMMON /ZBLPKX/` (5 words, used by 71 units).
+    pub zblpkx: WordBuf,
+    /// `COMMON /ZNTPKX/` (7 words, used by 72 units).
+    pub zntpkx: WordBuf,
     /// `COMMON /ZZZZZZ/` (14000000 words, used by 766 units).
     pub zzzzzz: WordBuf,
 }
@@ -92,15 +100,19 @@ impl Context {
             ginox: WordBuf::new(636),
             gpta1: WordBuf::new(2153),
             logout: WordBuf::new(16),
+            packx: WordBuf::new(16),
             sem: WordBuf::new(33),
             system: WordBuf::new(178),
             ud300c: WordBuf::new(8429),
             ud3prt: WordBuf::new(16),
+            unpakx: WordBuf::new(16),
             upage: WordBuf::new(16),
             xfiat: WordBuf::new(1103),
             xfist: WordBuf::new(114),
             xlink: WordBuf::new(222),
             xxfiat: WordBuf::new(24),
+            zblpkx: WordBuf::new(16),
+            zntpkx: WordBuf::new(16),
             zzzzzz: WordBuf::new(14000000),
         };
         // BLOCK DATA GPTABD
