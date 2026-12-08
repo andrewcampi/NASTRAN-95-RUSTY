@@ -117,3 +117,5 @@ pub mod smcccs;
 pub mod angtrs;
 pub mod krshft;
 pub mod redu;
+pub mod ateig;
+pub mod axloop;
