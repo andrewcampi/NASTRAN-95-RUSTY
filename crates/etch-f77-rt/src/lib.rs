@@ -36,14 +36,15 @@ pub fn a4_string(word: i32) -> String {
 /// Convert a 1-based Fortran subscript into a 0-based Rust slice index.
 #[inline]
 pub fn f_idx(i: i32) -> usize {
-    (i - 1) as usize
+    // Fortran never bounds-checks: a degenerate index must read/write *something* rather than panic.
+    (i - 1).max(0) as usize
 }
 
 /// Convert a 1-based 2D Fortran subscript `(i, j)` with leading dimension `lda`
 /// (column-major order) into a 0-based Rust slice index.
 #[inline]
 pub fn f_idx2(i: i32, j: i32, lda: i32) -> usize {
-    ((i - 1) + (j - 1) * lda) as usize
+    ((i - 1) + (j - 1) * lda).max(0) as usize
 }
 
 /// Format an integer into a fixed width `w` like Fortran `Iw`, emitting
