@@ -78,3 +78,7 @@ pub mod dbmstf;
 pub mod dbmmov;
 pub mod geturn;
 pub mod dssdcb;
+pub mod dsxfsz;
+pub mod dbmlbk;
+pub mod dsmsg1;
+pub mod dsupkc;
