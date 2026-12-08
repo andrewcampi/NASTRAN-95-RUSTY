@@ -125,3 +125,5 @@ pub mod stack;
 pub mod bug;
 pub mod waltim;
 pub mod sort;
+pub mod sortdg;
+pub mod piklvl;
