@@ -75,3 +75,6 @@ pub mod dsgncl;
 pub mod dshxdp;
 pub mod errtrc;
 pub mod dbmstf;
+pub mod dbmmov;
+pub mod geturn;
+pub mod dssdcb;
