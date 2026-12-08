@@ -94,3 +94,5 @@ pub mod allmat;
 pub mod fzy2;
 pub mod idf1;
 pub mod idf2;
+pub mod sumphi;
+pub mod traile;
