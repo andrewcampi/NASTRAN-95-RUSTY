@@ -24,6 +24,16 @@ pub struct Context {
     pub blank: WordBuf,
     /// `COMMON /BLK1/` (11 words, used by 13 units).
     pub blk1: WordBuf,
+    /// `COMMON /CIFS1P/` (9 words, used by 2 units).
+    pub cifs1p: WordBuf,
+    /// `COMMON /CIFS2P/` (7 words, used by 2 units).
+    pub cifs2p: WordBuf,
+    /// `COMMON /CIFS3P/` (19 words, used by 2 units).
+    pub cifs3p: WordBuf,
+    /// `COMMON /CIFS4P/` (23 words, used by 2 units).
+    pub cifs4p: WordBuf,
+    /// `COMMON /CIFS5P/` (6 words, used by 2 units).
+    pub cifs5p: WordBuf,
     /// `COMMON /CINVPX/` (120 words, used by 13 units).
     pub cinvpx: WordBuf,
     /// `COMMON /CMBFND/` (3 words, used by 9 units).
@@ -54,6 +64,8 @@ pub struct Context {
     pub ginox: WordBuf,
     /// `COMMON /GPTA1/` (2153 words, used by 55 units).
     pub gpta1: WordBuf,
+    /// `COMMON /ITEMDT/` (176 words, used by 14 units).
+    pub itemdt: WordBuf,
     /// `COMMON /LOGOUT/` (1 words, used by 15 units).
     pub logout: WordBuf,
     /// `COMMON /MACHIN/` (6 words, used by 129 units).
@@ -76,6 +88,8 @@ pub struct Context {
     pub smcomy: WordBuf,
     /// `COMMON /STURMX/` (6 words, used by 20 units).
     pub sturmx: WordBuf,
+    /// `COMMON /SYS/` (6 words, used by 25 units).
+    pub sys: WordBuf,
     /// `COMMON /SYSTEM/` (178 words, used by 979 units).
     pub system: WordBuf,
     /// `COMMON /TWO/` (33 words, used by 80 units).
@@ -122,6 +136,11 @@ impl Context {
             bands: WordBuf::new(16),
             blank: WordBuf::new(116),
             blk1: WordBuf::new(16),
+            cifs1p: WordBuf::new(16),
+            cifs2p: WordBuf::new(16),
+            cifs3p: WordBuf::new(19),
+            cifs4p: WordBuf::new(23),
+            cifs5p: WordBuf::new(16),
             cinvpx: WordBuf::new(120),
             cmbfnd: WordBuf::new(16),
             condad: WordBuf::new(16),
@@ -137,6 +156,7 @@ impl Context {
             gas: WordBuf::new(16),
             ginox: WordBuf::new(636),
             gpta1: WordBuf::new(2153),
+            itemdt: WordBuf::new(176),
             logout: WordBuf::new(16),
             machin: WordBuf::new(16),
             mboxc: WordBuf::new(30),
@@ -148,6 +168,7 @@ impl Context {
             smcomx: WordBuf::new(81),
             smcomy: WordBuf::new(16),
             sturmx: WordBuf::new(16),
+            sys: WordBuf::new(16),
             system: WordBuf::new(178),
             two: WordBuf::new(33),
             ud300c: WordBuf::new(8429),
@@ -2101,6 +2122,183 @@ impl Context {
         ctx.gpta1.set_i32(2151, 1i32);
         ctx.gpta1.set_i32(2152, 1i32);
         ctx.gpta1.set_i32(2153, 6i32);
+        // BLOCK DATA ITEMBD
+        ctx.itemdt.set_i32(1, 25i32);
+        ctx.itemdt.set_i32(2, etch_f77_rt::a4(b"EQSS"));
+        ctx.itemdt.set_i32(3, 0i32);
+        ctx.itemdt.set_i32(4, 3005002i32);
+        ctx.itemdt.set_i32(5, 1i32);
+        ctx.itemdt.set_i32(6, 1i32);
+        ctx.itemdt.set_i32(7, 0i32);
+        ctx.itemdt.set_i32(8, 32i32);
+        ctx.itemdt.set_i32(9, etch_f77_rt::a4(b"BGSS"));
+        ctx.itemdt.set_i32(10, 0i32);
+        ctx.itemdt.set_i32(11, 0i32);
+        ctx.itemdt.set_i32(12, 0i32);
+        ctx.itemdt.set_i32(13, 0i32);
+        ctx.itemdt.set_i32(14, 0i32);
+        ctx.itemdt.set_i32(15, 32i32);
+        ctx.itemdt.set_i32(16, etch_f77_rt::a4(b"CSTM"));
+        ctx.itemdt.set_i32(17, 0i32);
+        ctx.itemdt.set_i32(18, 0i32);
+        ctx.itemdt.set_i32(19, 0i32);
+        ctx.itemdt.set_i32(20, 0i32);
+        ctx.itemdt.set_i32(21, 0i32);
+        ctx.itemdt.set_i32(22, 32i32);
+        ctx.itemdt.set_i32(23, etch_f77_rt::a4(b"LODS"));
+        ctx.itemdt.set_i32(24, 0i32);
+        ctx.itemdt.set_i32(25, 4005002i32);
+        ctx.itemdt.set_i32(26, 1i32);
+        ctx.itemdt.set_i32(27, 1i32);
+        ctx.itemdt.set_i32(28, 0i32);
+        ctx.itemdt.set_i32(29, 36i32);
+        ctx.itemdt.set_i32(30, etch_f77_rt::a4(b"PLTS"));
+        ctx.itemdt.set_i32(31, 0i32);
+        ctx.itemdt.set_i32(32, 3004014i32);
+        ctx.itemdt.set_i32(33, 1i32);
+        ctx.itemdt.set_i32(34, 1i32);
+        ctx.itemdt.set_i32(35, 0i32);
+        ctx.itemdt.set_i32(36, 32i32);
+        ctx.itemdt.set_i32(37, etch_f77_rt::a4(b"KMTX"));
+        ctx.itemdt.set_i32(38, 1i32);
+        ctx.itemdt.set_i32(39, 0i32);
+        ctx.itemdt.set_i32(40, 0i32);
+        ctx.itemdt.set_i32(41, 0i32);
+        ctx.itemdt.set_i32(42, 0i32);
+        ctx.itemdt.set_i32(43, 33i32);
+        ctx.itemdt.set_i32(44, etch_f77_rt::a4(b"MMTX"));
+        ctx.itemdt.set_i32(45, 1i32);
+        ctx.itemdt.set_i32(46, 0i32);
+        ctx.itemdt.set_i32(47, 0i32);
+        ctx.itemdt.set_i32(48, 0i32);
+        ctx.itemdt.set_i32(49, 0i32);
+        ctx.itemdt.set_i32(50, 34i32);
+        ctx.itemdt.set_i32(51, etch_f77_rt::a4(b"PVEC"));
+        ctx.itemdt.set_i32(52, 1i32);
+        ctx.itemdt.set_i32(53, 0i32);
+        ctx.itemdt.set_i32(54, 0i32);
+        ctx.itemdt.set_i32(55, 0i32);
+        ctx.itemdt.set_i32(56, 0i32);
+        ctx.itemdt.set_i32(57, 36i32);
+        ctx.itemdt.set_i32(58, etch_f77_rt::a4(b"POVE"));
+        ctx.itemdt.set_i32(59, 1i32);
+        ctx.itemdt.set_i32(60, 0i32);
+        ctx.itemdt.set_i32(61, 0i32);
+        ctx.itemdt.set_i32(62, 1i32);
+        ctx.itemdt.set_i32(63, 1i32);
+        ctx.itemdt.set_i32(64, 48i32);
+        ctx.itemdt.set_i32(65, etch_f77_rt::a4(b"UPRT"));
+        ctx.itemdt.set_i32(66, 1i32);
+        ctx.itemdt.set_i32(67, 0i32);
+        ctx.itemdt.set_i32(68, 0i32);
+        ctx.itemdt.set_i32(69, 1i32);
+        ctx.itemdt.set_i32(70, 1i32);
+        ctx.itemdt.set_i32(71, 48i32);
+        ctx.itemdt.set_i32(72, etch_f77_rt::a4(b"HORG"));
+        ctx.itemdt.set_i32(73, 1i32);
+        ctx.itemdt.set_i32(74, 0i32);
+        ctx.itemdt.set_i32(75, 0i32);
+        ctx.itemdt.set_i32(76, 1i32);
+        ctx.itemdt.set_i32(77, 1i32);
+        ctx.itemdt.set_i32(78, 560i32);
+        ctx.itemdt.set_i32(79, etch_f77_rt::a4(b"UVEC"));
+        ctx.itemdt.set_i32(80, 1i32);
+        ctx.itemdt.set_i32(81, 0i32);
+        ctx.itemdt.set_i32(82, 1i32);
+        ctx.itemdt.set_i32(83, 1i32);
+        ctx.itemdt.set_i32(84, 0i32);
+        ctx.itemdt.set_i32(85, 40i32);
+        ctx.itemdt.set_i32(86, etch_f77_rt::a4(b"QVEC"));
+        ctx.itemdt.set_i32(87, 1i32);
+        ctx.itemdt.set_i32(88, 0i32);
+        ctx.itemdt.set_i32(89, 1i32);
+        ctx.itemdt.set_i32(90, 1i32);
+        ctx.itemdt.set_i32(91, 0i32);
+        ctx.itemdt.set_i32(92, 40i32);
+        ctx.itemdt.set_i32(93, etch_f77_rt::a4(b"SOLN"));
+        ctx.itemdt.set_i32(94, 0i32);
+        ctx.itemdt.set_i32(95, 0i32);
+        ctx.itemdt.set_i32(96, 1i32);
+        ctx.itemdt.set_i32(97, 1i32);
+        ctx.itemdt.set_i32(98, 0i32);
+        ctx.itemdt.set_i32(99, 40i32);
+        ctx.itemdt.set_i32(100, etch_f77_rt::a4(b"PAPP"));
+        ctx.itemdt.set_i32(101, 1i32);
+        ctx.itemdt.set_i32(102, 0i32);
+        ctx.itemdt.set_i32(103, 0i32);
+        ctx.itemdt.set_i32(104, 0i32);
+        ctx.itemdt.set_i32(105, 0i32);
+        ctx.itemdt.set_i32(106, 100i32);
+        ctx.itemdt.set_i32(107, etch_f77_rt::a4(b"POAP"));
+        ctx.itemdt.set_i32(108, 1i32);
+        ctx.itemdt.set_i32(109, 0i32);
+        ctx.itemdt.set_i32(110, 0i32);
+        ctx.itemdt.set_i32(111, 1i32);
+        ctx.itemdt.set_i32(112, 1i32);
+        ctx.itemdt.set_i32(113, 112i32);
+        ctx.itemdt.set_i32(114, etch_f77_rt::a4(b"LOAP"));
+        ctx.itemdt.set_i32(115, 0i32);
+        ctx.itemdt.set_i32(116, 4005002i32);
+        ctx.itemdt.set_i32(117, 1i32);
+        ctx.itemdt.set_i32(118, 1i32);
+        ctx.itemdt.set_i32(119, 0i32);
+        ctx.itemdt.set_i32(120, 100i32);
+        ctx.itemdt.set_i32(121, etch_f77_rt::a4(b"LMTX"));
+        ctx.itemdt.set_i32(122, 1i32);
+        ctx.itemdt.set_i32(123, 0i32);
+        ctx.itemdt.set_i32(124, 0i32);
+        ctx.itemdt.set_i32(125, 1i32);
+        ctx.itemdt.set_i32(126, 1i32);
+        ctx.itemdt.set_i32(127, 48i32);
+        ctx.itemdt.set_i32(128, etch_f77_rt::a4(b"GIMS"));
+        ctx.itemdt.set_i32(129, 1i32);
+        ctx.itemdt.set_i32(130, 0i32);
+        ctx.itemdt.set_i32(131, 0i32);
+        ctx.itemdt.set_i32(132, 1i32);
+        ctx.itemdt.set_i32(133, 1i32);
+        ctx.itemdt.set_i32(134, 48i32);
+        ctx.itemdt.set_i32(135, etch_f77_rt::a4(b"PHIS"));
+        ctx.itemdt.set_i32(136, 1i32);
+        ctx.itemdt.set_i32(137, 0i32);
+        ctx.itemdt.set_i32(138, 0i32);
+        ctx.itemdt.set_i32(139, 1i32);
+        ctx.itemdt.set_i32(140, 1i32);
+        ctx.itemdt.set_i32(141, 288i32);
+        ctx.itemdt.set_i32(142, etch_f77_rt::a4(b"LAMS"));
+        ctx.itemdt.set_i32(143, 0i32);
+        ctx.itemdt.set_i32(144, 0i32);
+        ctx.itemdt.set_i32(145, 0i32);
+        ctx.itemdt.set_i32(146, 1i32);
+        ctx.itemdt.set_i32(147, 1i32);
+        ctx.itemdt.set_i32(148, 288i32);
+        ctx.itemdt.set_i32(149, etch_f77_rt::a4(b"K4MX"));
+        ctx.itemdt.set_i32(150, 1i32);
+        ctx.itemdt.set_i32(151, 0i32);
+        ctx.itemdt.set_i32(152, 0i32);
+        ctx.itemdt.set_i32(153, 0i32);
+        ctx.itemdt.set_i32(154, 0i32);
+        ctx.itemdt.set_i32(155, 160i32);
+        ctx.itemdt.set_i32(156, etch_f77_rt::a4(b"BMTX"));
+        ctx.itemdt.set_i32(157, 1i32);
+        ctx.itemdt.set_i32(158, 0i32);
+        ctx.itemdt.set_i32(159, 0i32);
+        ctx.itemdt.set_i32(160, 0i32);
+        ctx.itemdt.set_i32(161, 0i32);
+        ctx.itemdt.set_i32(162, 160i32);
+        ctx.itemdt.set_i32(163, etch_f77_rt::a4(b"PHIL"));
+        ctx.itemdt.set_i32(164, 1i32);
+        ctx.itemdt.set_i32(165, 0i32);
+        ctx.itemdt.set_i32(166, 0i32);
+        ctx.itemdt.set_i32(167, 1i32);
+        ctx.itemdt.set_i32(168, 1i32);
+        ctx.itemdt.set_i32(169, 288i32);
+        ctx.itemdt.set_i32(170, etch_f77_rt::a4(b"HLFT"));
+        ctx.itemdt.set_i32(171, 1i32);
+        ctx.itemdt.set_i32(172, 0i32);
+        ctx.itemdt.set_i32(173, 0i32);
+        ctx.itemdt.set_i32(174, 1i32);
+        ctx.itemdt.set_i32(175, 1i32);
+        ctx.itemdt.set_i32(176, 560i32);
         // BLOCK DATA SEMDBD
         ctx.ginox.set_i32(1, 0i32);
         ctx.ginox.set_i32(2, 0i32);
