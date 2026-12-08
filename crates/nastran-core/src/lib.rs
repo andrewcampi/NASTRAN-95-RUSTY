@@ -71,3 +71,7 @@ pub mod dbmalb;
 pub mod dsclos;
 pub mod dbmdia;
 pub mod dshxdd;
+pub mod dsgncl;
+pub mod dshxdp;
+pub mod errtrc;
+pub mod dbmstf;

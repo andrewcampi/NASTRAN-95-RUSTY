@@ -1,0 +1,85 @@
+      PROGRAM ERRTDR
+C     Auto-generated bit-exact parity driver for ERRTRC (Rusty Etch).
+      INTEGER CMN_SYSTEM(2048)
+      COMMON /SYSTEM/ CMN_SYSTEM
+      CHARACTER*16 A_NAME
+      INTEGER A_IVAL
+      INTEGER IDX_K, RET_ALT
+C     ---- CASE 1 ----
+      DO 101 IDX_K = 1, 2048
+         CMN_SYSTEM(IDX_K) = 0
+  101 CONTINUE
+      CMN_SYSTEM(2) = 6
+      CMN_SYSTEM(46) = 30030011
+      CMN_SYSTEM(47) = 40060022
+      CMN_SYSTEM(48) = 50090030
+      CMN_SYSTEM(49) = 20120041
+      CMN_SYSTEM(50) = 30150002
+      CMN_SYSTEM(51) = 40180010
+      CMN_SYSTEM(52) = 50210021
+      CMN_SYSTEM(53) = 20240032
+      CMN_SYSTEM(54) = 30270040
+      A_NAME = 'AB10XYZW1234MNOP'
+      A_IVAL = 2
+      CALL ERRTRC(A_NAME, A_IVAL)
+      WRITE (6, 900) 1
+      DO 102 IDX_K = 1, 2048
+         IF (CMN_SYSTEM(IDX_K) .NE. 0) THEN
+            WRITE (6, 908) 'SYSTEM', IDX_K, CMN_SYSTEM(IDX_K)
+         END IF
+  102 CONTINUE
+C     ---- CASE 2 ----
+      DO 103 IDX_K = 1, 2048
+         CMN_SYSTEM(IDX_K) = 0
+  103 CONTINUE
+      CMN_SYSTEM(2) = 6
+      CMN_SYSTEM(46) = 40030021
+      CMN_SYSTEM(47) = 50060032
+      CMN_SYSTEM(48) = 20090040
+      CMN_SYSTEM(49) = 30120001
+      CMN_SYSTEM(50) = 40150012
+      CMN_SYSTEM(51) = 50180020
+      CMN_SYSTEM(52) = 20210031
+      CMN_SYSTEM(53) = 30240042
+      CMN_SYSTEM(54) = 40270000
+      A_NAME = 'AB20XYZW1234MNOP'
+      A_IVAL = 0
+      CALL ERRTRC(A_NAME, A_IVAL)
+      WRITE (6, 900) 2
+      DO 104 IDX_K = 1, 2048
+         IF (CMN_SYSTEM(IDX_K) .NE. 0) THEN
+            WRITE (6, 908) 'SYSTEM', IDX_K, CMN_SYSTEM(IDX_K)
+         END IF
+  104 CONTINUE
+C     ---- CASE 3 ----
+      DO 105 IDX_K = 1, 2048
+         CMN_SYSTEM(IDX_K) = 0
+  105 CONTINUE
+      CMN_SYSTEM(2) = 6
+      CMN_SYSTEM(46) = 50030031
+      CMN_SYSTEM(47) = 20060042
+      CMN_SYSTEM(48) = 30090000
+      CMN_SYSTEM(49) = 40120011
+      CMN_SYSTEM(50) = 50150022
+      CMN_SYSTEM(51) = 20180030
+      CMN_SYSTEM(52) = 30210041
+      CMN_SYSTEM(53) = 40240002
+      CMN_SYSTEM(54) = 50270010
+      A_NAME = 'AB30XYZW1234MNOP'
+      A_IVAL = -3
+      CALL ERRTRC(A_NAME, A_IVAL)
+      WRITE (6, 900) 3
+      DO 106 IDX_K = 1, 2048
+         IF (CMN_SYSTEM(IDX_K) .NE. 0) THEN
+            WRITE (6, 908) 'SYSTEM', IDX_K, CMN_SYSTEM(IDX_K)
+         END IF
+  106 CONTINUE
+      STOP
+  900 FORMAT ('CASE ', I2)
+  901 FORMAT ('  ', A6, '(', I4, ')=', L1)
+  905 FORMAT ('  ', A6, '(', I4, ')=[', A, ']')
+  908 FORMAT ('  ', A6, '(', I4, ')=', Z8.8)
+  916 FORMAT ('  ', A6, '(', I4, ')=', Z16.16)
+  928 FORMAT ('  ', A6, '(', I4, ')=', Z8.8, ',', Z8.8)
+  936 FORMAT ('  ', A6, '(', I4, ')=', Z16.16, ',', Z16.16)
+      END
