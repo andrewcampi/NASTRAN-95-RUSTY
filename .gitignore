@@ -4,3 +4,7 @@ build/
 __pycache__/
 *.pyc
 fort.*
+parity/drivers/_oracle_src/
+parity/drivers/_rusty_host_stubs.f
+parity/drivers/_diag_*
+parity/golden/_diag_*
