@@ -96,3 +96,5 @@ pub mod idf1;
 pub mod idf2;
 pub mod sumphi;
 pub mod traile;
+pub mod dbmdmp;
+pub mod dsiodd;
