@@ -86,3 +86,4 @@ pub mod invers;
 pub mod akappa;
 pub mod akp2;
 pub mod alamda;
+pub mod int2a8;
