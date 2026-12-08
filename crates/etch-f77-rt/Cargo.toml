@@ -1,0 +1,7 @@
+[package]
+name = "etch-f77-rt"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic Fortran 77 parity runtime for Rusty Etch ports."
+
+[dependencies]
