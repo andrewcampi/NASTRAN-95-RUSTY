@@ -89,3 +89,5 @@ pub mod alamda;
 pub mod int2a8;
 pub mod alg16;
 pub mod alg06;
+pub mod algpb;
+pub mod allmat;
