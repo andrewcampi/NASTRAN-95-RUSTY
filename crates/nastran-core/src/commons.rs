@@ -72,6 +72,10 @@ pub struct Context {
     pub machin: WordBuf,
     /// `COMMON /MBOXC/` (30 words, used by 10 units).
     pub mboxc: WordBuf,
+    /// `COMMON /MPY3CP/` (42 words, used by 8 units).
+    pub mpy3cp: WordBuf,
+    /// `COMMON /MPY3TL/` (47 words, used by 13 units).
+    pub mpy3tl: WordBuf,
     /// `COMMON /NTIME/` (24 words, used by 16 units).
     pub ntime: WordBuf,
     /// `COMMON /PACKX/` (5 words, used by 218 units).
@@ -160,6 +164,8 @@ impl Context {
             logout: WordBuf::new(16),
             machin: WordBuf::new(16),
             mboxc: WordBuf::new(30),
+            mpy3cp: WordBuf::new(42),
+            mpy3tl: WordBuf::new(47),
             ntime: WordBuf::new(24),
             packx: WordBuf::new(16),
             sdcomx: WordBuf::new(66),
