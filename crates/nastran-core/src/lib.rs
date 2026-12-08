@@ -119,3 +119,6 @@ pub mod krshft;
 pub mod redu;
 pub mod ateig;
 pub mod axloop;
+pub mod scat;
+pub mod dist;
+pub mod stack;
