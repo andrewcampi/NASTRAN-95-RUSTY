@@ -4,10 +4,14 @@
 //! Every `COMMON` block is backed by a safe 32-bit [`etch_f77_rt::WordBuf`]
 //! so cross-unit layout differences and `EQUIVALENCE` views work without `unsafe`.
 
+#![allow(unused_imports, unused_mut)]
+
 use etch_f77_rt::WordBuf;
 
 #[derive(Clone, Debug)]
 pub struct Context {
+    /// Virtual Fortran logical-unit I/O runtime (stdout unit 6 + buffered units).
+    pub io: etch_f77_rt::IoRuntime,
     /// `COMMON /BANDB/` (9 words, used by 16 units).
     pub bandb: WordBuf,
     /// `COMMON /BANDG/` (3 words, used by 8 units).
@@ -18,11 +22,23 @@ pub struct Context {
     pub condad: WordBuf,
     /// `COMMON /CONDAS/` (5 words, used by 153 units).
     pub condas: WordBuf,
+    /// `COMMON /DBM/` (23 words, used by 86 units).
+    pub dbm: WordBuf,
+    /// `COMMON /DSDEVC/` (11 words, used by 85 units).
+    pub dsdevc: WordBuf,
+    /// `COMMON /DSIO/` (52 words, used by 85 units).
+    pub dsio: WordBuf,
+    /// `COMMON /DSNAME/` (1780 words, used by 95 units).
+    pub dsname: WordBuf,
+    /// `COMMON /FCB/` (17 words, used by 85 units).
+    pub fcb: WordBuf,
     /// `COMMON /GAS/` (6 words, used by 9 units).
     pub gas: WordBuf,
     /// `COMMON /GPTA1/` (2153 words, used by 55 units).
     pub gpta1: WordBuf,
-    /// `COMMON /SYSTEM/` (178 words, used by 965 units).
+    /// `COMMON /SEM/` (33 words, used by 10 units).
+    pub sem: WordBuf,
+    /// `COMMON /SYSTEM/` (178 words, used by 979 units).
     pub system: WordBuf,
     /// `COMMON /UD300C/` (8429 words, used by 10 units).
     pub ud300c: WordBuf,
@@ -34,6 +50,10 @@ pub struct Context {
     pub xfiat: WordBuf,
     /// `COMMON /XFIST/` (114 words, used by 35 units).
     pub xfist: WordBuf,
+    /// `COMMON /XLINK/` (222 words, used by 6 units).
+    pub xlink: WordBuf,
+    /// `COMMON /ZZZZZZ/` (14000000 words, used by 766 units).
+    pub zzzzzz: WordBuf,
 }
 
 impl Default for Context {
@@ -45,19 +65,28 @@ impl Default for Context {
 impl Context {
     pub fn new() -> Self {
         let mut ctx = Self {
+            io: etch_f77_rt::IoRuntime::new(),
             bandb: WordBuf::new(16),
             bandg: WordBuf::new(16),
             bands: WordBuf::new(16),
             condad: WordBuf::new(16),
             condas: WordBuf::new(16),
+            dbm: WordBuf::new(23),
+            dsdevc: WordBuf::new(16),
+            dsio: WordBuf::new(52),
+            dsname: WordBuf::new(1780),
+            fcb: WordBuf::new(17),
             gas: WordBuf::new(16),
             gpta1: WordBuf::new(2153),
+            sem: WordBuf::new(33),
             system: WordBuf::new(178),
             ud300c: WordBuf::new(8429),
             ud3prt: WordBuf::new(16),
             upage: WordBuf::new(16),
             xfiat: WordBuf::new(1103),
             xfist: WordBuf::new(114),
+            xlink: WordBuf::new(222),
+            zzzzzz: WordBuf::new(14000000),
         };
         // BLOCK DATA GPTABD
         ctx.gpta1.set_i32(1, 86i32);
@@ -1998,6 +2027,261 @@ impl Context {
         ctx.gpta1.set_i32(2152, 1i32);
         ctx.gpta1.set_i32(2153, 6i32);
         // BLOCK DATA SEMDBD
+        ctx.xlink.set_i32(1, 220i32);
+        ctx.xlink.set_i32(2, 15i32);
+        ctx.xlink.set_i32(3, 0i32);
+        ctx.xlink.set_i32(4, 0i32);
+        ctx.xlink.set_i32(5, 0i32);
+        ctx.xlink.set_i32(6, 0i32);
+        ctx.xlink.set_i32(7, 0i32);
+        ctx.xlink.set_i32(8, 0i32);
+        ctx.xlink.set_i32(9, 0i32);
+        ctx.xlink.set_i32(10, 0i32);
+        ctx.xlink.set_i32(11, 0i32);
+        ctx.xlink.set_i32(12, 0i32);
+        ctx.xlink.set_i32(13, 0i32);
+        ctx.xlink.set_i32(14, 0i32);
+        ctx.xlink.set_i32(15, 0i32);
+        ctx.xlink.set_i32(16, 0i32);
+        ctx.xlink.set_i32(17, 0i32);
+        ctx.xlink.set_i32(18, 0i32);
+        ctx.xlink.set_i32(19, 0i32);
+        ctx.xlink.set_i32(20, 0i32);
+        ctx.xlink.set_i32(21, 0i32);
+        ctx.xlink.set_i32(22, 0i32);
+        ctx.xlink.set_i32(23, 0i32);
+        ctx.xlink.set_i32(24, 0i32);
+        ctx.xlink.set_i32(25, 0i32);
+        ctx.xlink.set_i32(26, 0i32);
+        ctx.xlink.set_i32(27, 0i32);
+        ctx.xlink.set_i32(28, 0i32);
+        ctx.xlink.set_i32(29, 0i32);
+        ctx.xlink.set_i32(30, 0i32);
+        ctx.xlink.set_i32(31, 0i32);
+        ctx.xlink.set_i32(32, 0i32);
+        ctx.xlink.set_i32(33, 0i32);
+        ctx.xlink.set_i32(34, 0i32);
+        ctx.xlink.set_i32(35, 0i32);
+        ctx.xlink.set_i32(36, 0i32);
+        ctx.xlink.set_i32(37, 0i32);
+        ctx.xlink.set_i32(38, 0i32);
+        ctx.xlink.set_i32(39, 0i32);
+        ctx.xlink.set_i32(40, 0i32);
+        ctx.xlink.set_i32(41, 0i32);
+        ctx.xlink.set_i32(42, 0i32);
+        ctx.xlink.set_i32(43, 0i32);
+        ctx.xlink.set_i32(44, 0i32);
+        ctx.xlink.set_i32(45, 0i32);
+        ctx.xlink.set_i32(46, 0i32);
+        ctx.xlink.set_i32(47, 0i32);
+        ctx.xlink.set_i32(48, 0i32);
+        ctx.xlink.set_i32(49, 0i32);
+        ctx.xlink.set_i32(50, 0i32);
+        ctx.xlink.set_i32(51, 0i32);
+        ctx.xlink.set_i32(52, 0i32);
+        ctx.xlink.set_i32(53, 0i32);
+        ctx.xlink.set_i32(54, 0i32);
+        ctx.xlink.set_i32(55, 0i32);
+        ctx.xlink.set_i32(56, 0i32);
+        ctx.xlink.set_i32(57, 0i32);
+        ctx.xlink.set_i32(58, 0i32);
+        ctx.xlink.set_i32(59, 0i32);
+        ctx.xlink.set_i32(60, 0i32);
+        ctx.xlink.set_i32(61, 0i32);
+        ctx.xlink.set_i32(62, 0i32);
+        ctx.xlink.set_i32(63, 0i32);
+        ctx.xlink.set_i32(64, 0i32);
+        ctx.xlink.set_i32(65, 0i32);
+        ctx.xlink.set_i32(66, 0i32);
+        ctx.xlink.set_i32(67, 0i32);
+        ctx.xlink.set_i32(68, 0i32);
+        ctx.xlink.set_i32(69, 0i32);
+        ctx.xlink.set_i32(70, 0i32);
+        ctx.xlink.set_i32(71, 0i32);
+        ctx.xlink.set_i32(72, 0i32);
+        ctx.xlink.set_i32(73, 0i32);
+        ctx.xlink.set_i32(74, 0i32);
+        ctx.xlink.set_i32(75, 0i32);
+        ctx.xlink.set_i32(76, 0i32);
+        ctx.xlink.set_i32(77, 0i32);
+        ctx.xlink.set_i32(78, 0i32);
+        ctx.xlink.set_i32(79, 0i32);
+        ctx.xlink.set_i32(80, 0i32);
+        ctx.xlink.set_i32(81, 0i32);
+        ctx.xlink.set_i32(82, 0i32);
+        ctx.xlink.set_i32(83, 0i32);
+        ctx.xlink.set_i32(84, 0i32);
+        ctx.xlink.set_i32(85, 0i32);
+        ctx.xlink.set_i32(86, 0i32);
+        ctx.xlink.set_i32(87, 0i32);
+        ctx.xlink.set_i32(88, 0i32);
+        ctx.xlink.set_i32(89, 0i32);
+        ctx.xlink.set_i32(90, 0i32);
+        ctx.xlink.set_i32(91, 0i32);
+        ctx.xlink.set_i32(92, 0i32);
+        ctx.xlink.set_i32(93, 0i32);
+        ctx.xlink.set_i32(94, 0i32);
+        ctx.xlink.set_i32(95, 0i32);
+        ctx.xlink.set_i32(96, 0i32);
+        ctx.xlink.set_i32(97, 0i32);
+        ctx.xlink.set_i32(98, 0i32);
+        ctx.xlink.set_i32(99, 0i32);
+        ctx.xlink.set_i32(100, 0i32);
+        ctx.xlink.set_i32(101, 0i32);
+        ctx.xlink.set_i32(102, 0i32);
+        ctx.xlink.set_i32(103, 0i32);
+        ctx.xlink.set_i32(104, 0i32);
+        ctx.xlink.set_i32(105, 0i32);
+        ctx.xlink.set_i32(106, 0i32);
+        ctx.xlink.set_i32(107, 0i32);
+        ctx.xlink.set_i32(108, 0i32);
+        ctx.xlink.set_i32(109, 0i32);
+        ctx.xlink.set_i32(110, 0i32);
+        ctx.xlink.set_i32(111, 0i32);
+        ctx.xlink.set_i32(112, 0i32);
+        ctx.xlink.set_i32(113, 0i32);
+        ctx.xlink.set_i32(114, 0i32);
+        ctx.xlink.set_i32(115, 0i32);
+        ctx.xlink.set_i32(116, 0i32);
+        ctx.xlink.set_i32(117, 0i32);
+        ctx.xlink.set_i32(118, 0i32);
+        ctx.xlink.set_i32(119, 0i32);
+        ctx.xlink.set_i32(120, 0i32);
+        ctx.xlink.set_i32(121, 0i32);
+        ctx.xlink.set_i32(122, 0i32);
+        ctx.xlink.set_i32(123, 0i32);
+        ctx.xlink.set_i32(124, 0i32);
+        ctx.xlink.set_i32(125, 0i32);
+        ctx.xlink.set_i32(126, 0i32);
+        ctx.xlink.set_i32(127, 0i32);
+        ctx.xlink.set_i32(128, 0i32);
+        ctx.xlink.set_i32(129, 0i32);
+        ctx.xlink.set_i32(130, 0i32);
+        ctx.xlink.set_i32(131, 0i32);
+        ctx.xlink.set_i32(132, 0i32);
+        ctx.xlink.set_i32(133, 0i32);
+        ctx.xlink.set_i32(134, 0i32);
+        ctx.xlink.set_i32(135, 0i32);
+        ctx.xlink.set_i32(136, 0i32);
+        ctx.xlink.set_i32(137, 0i32);
+        ctx.xlink.set_i32(138, 0i32);
+        ctx.xlink.set_i32(139, 0i32);
+        ctx.xlink.set_i32(140, 0i32);
+        ctx.xlink.set_i32(141, 0i32);
+        ctx.xlink.set_i32(142, 0i32);
+        ctx.xlink.set_i32(143, 0i32);
+        ctx.xlink.set_i32(144, 0i32);
+        ctx.xlink.set_i32(145, 0i32);
+        ctx.xlink.set_i32(146, 0i32);
+        ctx.xlink.set_i32(147, 0i32);
+        ctx.xlink.set_i32(148, 0i32);
+        ctx.xlink.set_i32(149, 0i32);
+        ctx.xlink.set_i32(150, 0i32);
+        ctx.xlink.set_i32(151, 0i32);
+        ctx.xlink.set_i32(152, 0i32);
+        ctx.xlink.set_i32(153, 0i32);
+        ctx.xlink.set_i32(154, 0i32);
+        ctx.xlink.set_i32(155, 0i32);
+        ctx.xlink.set_i32(156, 0i32);
+        ctx.xlink.set_i32(157, 0i32);
+        ctx.xlink.set_i32(158, 0i32);
+        ctx.xlink.set_i32(159, 0i32);
+        ctx.xlink.set_i32(160, 0i32);
+        ctx.xlink.set_i32(161, 0i32);
+        ctx.xlink.set_i32(162, 0i32);
+        ctx.xlink.set_i32(163, 0i32);
+        ctx.xlink.set_i32(164, 0i32);
+        ctx.xlink.set_i32(165, 0i32);
+        ctx.xlink.set_i32(166, 0i32);
+        ctx.xlink.set_i32(167, 0i32);
+        ctx.xlink.set_i32(168, 0i32);
+        ctx.xlink.set_i32(169, 0i32);
+        ctx.xlink.set_i32(170, 0i32);
+        ctx.xlink.set_i32(171, 0i32);
+        ctx.xlink.set_i32(172, 0i32);
+        ctx.xlink.set_i32(173, 0i32);
+        ctx.xlink.set_i32(174, 0i32);
+        ctx.xlink.set_i32(175, 0i32);
+        ctx.xlink.set_i32(176, 0i32);
+        ctx.xlink.set_i32(177, 0i32);
+        ctx.xlink.set_i32(178, 0i32);
+        ctx.xlink.set_i32(179, 0i32);
+        ctx.xlink.set_i32(180, 0i32);
+        ctx.xlink.set_i32(181, 0i32);
+        ctx.xlink.set_i32(182, 0i32);
+        ctx.xlink.set_i32(183, 0i32);
+        ctx.xlink.set_i32(184, 0i32);
+        ctx.xlink.set_i32(185, 0i32);
+        ctx.xlink.set_i32(186, 0i32);
+        ctx.xlink.set_i32(187, 0i32);
+        ctx.xlink.set_i32(188, 0i32);
+        ctx.xlink.set_i32(189, 0i32);
+        ctx.xlink.set_i32(190, 0i32);
+        ctx.xlink.set_i32(191, 0i32);
+        ctx.xlink.set_i32(192, 0i32);
+        ctx.xlink.set_i32(193, 0i32);
+        ctx.xlink.set_i32(194, 0i32);
+        ctx.xlink.set_i32(195, 0i32);
+        ctx.xlink.set_i32(196, 0i32);
+        ctx.xlink.set_i32(197, 0i32);
+        ctx.xlink.set_i32(198, 0i32);
+        ctx.xlink.set_i32(199, 0i32);
+        ctx.xlink.set_i32(200, 0i32);
+        ctx.xlink.set_i32(201, 0i32);
+        ctx.xlink.set_i32(202, 0i32);
+        ctx.xlink.set_i32(203, 0i32);
+        ctx.xlink.set_i32(204, 0i32);
+        ctx.xlink.set_i32(205, 0i32);
+        ctx.xlink.set_i32(206, 0i32);
+        ctx.xlink.set_i32(207, 0i32);
+        ctx.xlink.set_i32(208, 0i32);
+        ctx.xlink.set_i32(209, 0i32);
+        ctx.xlink.set_i32(210, 0i32);
+        ctx.xlink.set_i32(211, 0i32);
+        ctx.xlink.set_i32(212, 0i32);
+        ctx.xlink.set_i32(213, 0i32);
+        ctx.xlink.set_i32(214, 0i32);
+        ctx.xlink.set_i32(215, 0i32);
+        ctx.xlink.set_i32(216, 0i32);
+        ctx.xlink.set_i32(217, 0i32);
+        ctx.xlink.set_i32(218, 0i32);
+        ctx.xlink.set_i32(219, 0i32);
+        ctx.xlink.set_i32(220, 0i32);
+        ctx.xlink.set_i32(221, 0i32);
+        ctx.xlink.set_i32(222, 0i32);
+        ctx.sem.set_i32(1, 65535i32);
+        ctx.sem.set_i32(2, 0i32);
+        ctx.sem.set_i32(3, 0i32);
+        ctx.sem.set_i32(4, etch_f77_rt::a4(b"NS01"));
+        ctx.sem.set_i32(5, etch_f77_rt::a4(b"NS02"));
+        ctx.sem.set_i32(6, etch_f77_rt::a4(b"NS03"));
+        ctx.sem.set_i32(7, etch_f77_rt::a4(b"NS04"));
+        ctx.sem.set_i32(8, etch_f77_rt::a4(b"NS05"));
+        ctx.sem.set_i32(9, etch_f77_rt::a4(b"NS06"));
+        ctx.sem.set_i32(10, etch_f77_rt::a4(b"NS07"));
+        ctx.sem.set_i32(11, etch_f77_rt::a4(b"NS08"));
+        ctx.sem.set_i32(12, etch_f77_rt::a4(b"NS09"));
+        ctx.sem.set_i32(13, etch_f77_rt::a4(b"NS10"));
+        ctx.sem.set_i32(14, etch_f77_rt::a4(b"NS11"));
+        ctx.sem.set_i32(15, etch_f77_rt::a4(b"NS12"));
+        ctx.sem.set_i32(16, etch_f77_rt::a4(b"NS13"));
+        ctx.sem.set_i32(17, etch_f77_rt::a4(b"NS14"));
+        ctx.sem.set_i32(18, etch_f77_rt::a4(b"NS15"));
+        ctx.sem.set_i32(19, etch_f77_rt::a4(b"NS16"));
+        ctx.sem.set_i32(20, etch_f77_rt::a4(b"NS17"));
+        ctx.sem.set_i32(21, etch_f77_rt::a4(b"NS18"));
+        ctx.sem.set_i32(22, etch_f77_rt::a4(b"NS19"));
+        ctx.sem.set_i32(23, etch_f77_rt::a4(b"NS20"));
+        ctx.sem.set_i32(24, etch_f77_rt::a4(b"NS21"));
+        ctx.sem.set_i32(25, etch_f77_rt::a4(b"NS22"));
+        ctx.sem.set_i32(26, etch_f77_rt::a4(b"NS23"));
+        ctx.sem.set_i32(27, etch_f77_rt::a4(b"NS24"));
+        ctx.sem.set_i32(28, etch_f77_rt::a4(b"NS25"));
+        ctx.sem.set_i32(29, etch_f77_rt::a4(b"NS26"));
+        ctx.sem.set_i32(30, etch_f77_rt::a4(b"NS27"));
+        ctx.sem.set_i32(31, etch_f77_rt::a4(b"NS28"));
+        ctx.sem.set_i32(32, etch_f77_rt::a4(b"NS29"));
+        ctx.sem.set_i32(33, etch_f77_rt::a4(b"NS30"));
         ctx.system.set_i32(1, 0i32);
         ctx.system.set_i32(2, 0i32);
         ctx.system.set_i32(3, 0i32);
