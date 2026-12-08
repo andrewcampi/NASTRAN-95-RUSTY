@@ -24,6 +24,8 @@ pub struct Context {
     pub blank: WordBuf,
     /// `COMMON /BLK1/` (11 words, used by 13 units).
     pub blk1: WordBuf,
+    /// `COMMON /CINVPX/` (120 words, used by 13 units).
+    pub cinvpx: WordBuf,
     /// `COMMON /CMBFND/` (3 words, used by 9 units).
     pub cmbfnd: WordBuf,
     /// `COMMON /CONDAD/` (10 words, used by 29 units).
@@ -44,6 +46,8 @@ pub struct Context {
     pub dsunit: WordBuf,
     /// `COMMON /FCB/` (17 words, used by 85 units).
     pub fcb: WordBuf,
+    /// `COMMON /FEERXC/` (29 words, used by 15 units).
+    pub feerxc: WordBuf,
     /// `COMMON /GAS/` (6 words, used by 9 units).
     pub gas: WordBuf,
     /// `COMMON /GINOX/` (636 words, used by 17 units).
@@ -118,6 +122,7 @@ impl Context {
             bands: WordBuf::new(16),
             blank: WordBuf::new(116),
             blk1: WordBuf::new(16),
+            cinvpx: WordBuf::new(120),
             cmbfnd: WordBuf::new(16),
             condad: WordBuf::new(16),
             condas: WordBuf::new(16),
@@ -128,6 +133,7 @@ impl Context {
             dsname: WordBuf::new(1780),
             dsunit: WordBuf::new(220),
             fcb: WordBuf::new(17),
+            feerxc: WordBuf::new(29),
             gas: WordBuf::new(16),
             ginox: WordBuf::new(636),
             gpta1: WordBuf::new(2153),

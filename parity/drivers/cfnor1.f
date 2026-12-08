@@ -1,0 +1,596 @@
+      PROGRAM CFNODR
+C     Auto-generated bit-exact parity driver for CFNOR1 (Rusty Etch).
+      INTEGER CMN_FEERXC(2048)
+      COMMON /FEERXC/ CMN_FEERXC
+      INTEGER CMN_SYSTEM(2048)
+      COMMON /SYSTEM/ CMN_SYSTEM
+      INTEGER CMN_XMSSG(2048)
+      COMMON /XMSSG/ CMN_XMSSG
+      REAL A_RIGHT(2048)
+      REAL A_LEFT(2048)
+      INTEGER A_SIZE2
+      INTEGER A_OPTION
+      REAL A_RI(2048)
+      INTEGER IDX_K, RET_ALT
+C     ---- CASE 1 ----
+      DO 101 IDX_K = 1, 2048
+         CMN_FEERXC(IDX_K) = 1
+  101 CONTINUE
+      CMN_FEERXC(1) = 2
+      CMN_FEERXC(2) = 3
+      CMN_FEERXC(3) = 4
+      CMN_FEERXC(4) = 1
+      CMN_FEERXC(5) = 2
+      CMN_FEERXC(6) = 3
+      CMN_FEERXC(7) = 4
+      CMN_FEERXC(8) = 1
+      CMN_FEERXC(9) = 2
+      CMN_FEERXC(10) = 3
+      CMN_FEERXC(11) = 4
+      CMN_FEERXC(12) = 1
+      CMN_FEERXC(13) = 2
+      CMN_FEERXC(14) = 3
+      CMN_FEERXC(15) = 4
+      CMN_FEERXC(16) = 1
+      DO 102 IDX_K = 1, 2048
+         CMN_SYSTEM(IDX_K) = 1
+  102 CONTINUE
+      CMN_SYSTEM(2) = 6
+      CMN_SYSTEM(46) = 30030011
+      CMN_SYSTEM(47) = 40060022
+      CMN_SYSTEM(48) = 50090030
+      CMN_SYSTEM(49) = 20120041
+      CMN_SYSTEM(50) = 30150002
+      CMN_SYSTEM(51) = 40180010
+      CMN_SYSTEM(52) = 50210021
+      CMN_SYSTEM(53) = 20240032
+      CMN_SYSTEM(54) = 30270040
+      DO 103 IDX_K = 1, 2048
+         CMN_XMSSG(IDX_K) = 1
+  103 CONTINUE
+      CMN_XMSSG(1) = 2
+      CMN_XMSSG(2) = 3
+      CMN_XMSSG(3) = 4
+      CMN_XMSSG(4) = 1
+      CMN_XMSSG(5) = 2
+      CMN_XMSSG(6) = 3
+      CMN_XMSSG(7) = 4
+      CMN_XMSSG(8) = 1
+      CMN_XMSSG(9) = 2
+      CMN_XMSSG(10) = 3
+      CMN_XMSSG(11) = 4
+      CMN_XMSSG(12) = 1
+      CMN_XMSSG(13) = 2
+      CMN_XMSSG(14) = 3
+      CMN_XMSSG(15) = 4
+      CMN_XMSSG(16) = 1
+      DO 104 IDX_K = 1, 2048
+         A_RIGHT(IDX_K) = 1.0E0
+  104 CONTINUE
+      A_RIGHT(1) = 2.500000E0
+      A_RIGHT(2) = 2.500000E0
+      A_RIGHT(3) = -3.750000E0
+      A_RIGHT(4) = -3.250000E0
+      A_RIGHT(5) = -3.750000E0
+      A_RIGHT(6) = 2.000000E0
+      A_RIGHT(7) = 1.750000E0
+      A_RIGHT(8) = -1.750000E0
+      A_RIGHT(9) = -3.500000E0
+      A_RIGHT(10) = -3.500000E0
+      A_RIGHT(11) = 0.500000E0
+      A_RIGHT(12) = 1.750000E0
+      A_RIGHT(13) = -2.750000E0
+      A_RIGHT(14) = -1.750000E0
+      A_RIGHT(15) = -2.500000E0
+      A_RIGHT(16) = -0.250000E0
+      A_RIGHT(17) = -0.250000E0
+      A_RIGHT(18) = 3.250000E0
+      A_RIGHT(19) = 3.750000E0
+      A_RIGHT(20) = 0.250000E0
+      A_RIGHT(21) = 3.250000E0
+      A_RIGHT(22) = -3.250000E0
+      A_RIGHT(23) = 3.750000E0
+      A_RIGHT(24) = 0.500000E0
+      A_RIGHT(25) = 2.500000E0
+      A_RIGHT(26) = 3.250000E0
+      A_RIGHT(27) = 3.250000E0
+      A_RIGHT(28) = 3.750000E0
+      A_RIGHT(29) = 0.750000E0
+      A_RIGHT(30) = -3.750000E0
+      A_RIGHT(31) = 1.000000E0
+      A_RIGHT(32) = -1.500000E0
+      DO 105 IDX_K = 1, 2048
+         A_LEFT(IDX_K) = 1.0E0
+  105 CONTINUE
+      A_LEFT(1) = 2.250000E0
+      A_LEFT(2) = 0.750000E0
+      A_LEFT(3) = -3.750000E0
+      A_LEFT(4) = -0.500000E0
+      A_LEFT(5) = -3.750000E0
+      A_LEFT(6) = 1.750000E0
+      A_LEFT(7) = -2.250000E0
+      A_LEFT(8) = -3.500000E0
+      A_LEFT(9) = 3.750000E0
+      A_LEFT(10) = 1.000000E0
+      A_LEFT(11) = -2.500000E0
+      A_LEFT(12) = 3.000000E0
+      A_LEFT(13) = 3.250000E0
+      A_LEFT(14) = 2.000000E0
+      A_LEFT(15) = -1.000000E0
+      A_LEFT(16) = 0.250000E0
+      A_LEFT(17) = 3.250000E0
+      A_LEFT(18) = 2.000000E0
+      A_LEFT(19) = 2.750000E0
+      A_LEFT(20) = 3.000000E0
+      A_LEFT(21) = 1.500000E0
+      A_LEFT(22) = 3.000000E0
+      A_LEFT(23) = -2.000000E0
+      A_LEFT(24) = 0.750000E0
+      A_LEFT(25) = 0.500000E0
+      A_LEFT(26) = 1.000000E0
+      A_LEFT(27) = 1.250000E0
+      A_LEFT(28) = 1.750000E0
+      A_LEFT(29) = -2.500000E0
+      A_LEFT(30) = -1.750000E0
+      A_LEFT(31) = -1.500000E0
+      A_LEFT(32) = 0.750000E0
+      A_SIZE2 = 1
+      A_OPTION = 4
+      DO 106 IDX_K = 1, 2048
+         A_RI(IDX_K) = 1.0E0
+  106 CONTINUE
+      A_RI(1) = -2.000000E0
+      A_RI(2) = 2.250000E0
+      A_RI(3) = -2.000000E0
+      A_RI(4) = 2.250000E0
+      A_RI(5) = -2.250000E0
+      A_RI(6) = 3.500000E0
+      A_RI(7) = -3.750000E0
+      A_RI(8) = 3.500000E0
+      A_RI(9) = 0.750000E0
+      A_RI(10) = 3.250000E0
+      A_RI(11) = -1.750000E0
+      A_RI(12) = -0.250000E0
+      A_RI(13) = -0.750000E0
+      A_RI(14) = 1.000000E0
+      A_RI(15) = -1.500000E0
+      A_RI(16) = -3.000000E0
+      A_RI(17) = 2.750000E0
+      A_RI(18) = 2.750000E0
+      A_RI(19) = 0.500000E0
+      A_RI(20) = -3.750000E0
+      A_RI(21) = -0.250000E0
+      A_RI(22) = 3.000000E0
+      A_RI(23) = -2.500000E0
+      A_RI(24) = 2.500000E0
+      A_RI(25) = 0.750000E0
+      A_RI(26) = 2.750000E0
+      A_RI(27) = -0.250000E0
+      A_RI(28) = -2.750000E0
+      A_RI(29) = -3.750000E0
+      A_RI(30) = 1.000000E0
+      A_RI(31) = 2.500000E0
+      A_RI(32) = -3.000000E0
+      CALL CFNOR1(A_RIGHT, A_LEFT, A_SIZE2, A_OPTION, A_RI)
+      WRITE (6, 900) 1
+      DO 107 IDX_K = 1, 2048
+         IF (A_RIGHT(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'RIGHT', IDX_K, A_RIGHT(IDX_K)
+         END IF
+  107 CONTINUE
+      DO 108 IDX_K = 1, 2048
+         IF (A_LEFT(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'LEFT', IDX_K, A_LEFT(IDX_K)
+         END IF
+  108 CONTINUE
+      DO 109 IDX_K = 1, 2048
+         IF (A_RI(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'RI', IDX_K, A_RI(IDX_K)
+         END IF
+  109 CONTINUE
+      DO 110 IDX_K = 1, 2048
+         IF (CMN_FEERXC(IDX_K) .NE. 0) THEN
+            WRITE (6, 908) 'FEERXC', IDX_K, CMN_FEERXC(IDX_K)
+         END IF
+  110 CONTINUE
+      DO 111 IDX_K = 1, 2048
+         IF (CMN_SYSTEM(IDX_K) .NE. 0) THEN
+            WRITE (6, 908) 'SYSTEM', IDX_K, CMN_SYSTEM(IDX_K)
+         END IF
+  111 CONTINUE
+      DO 112 IDX_K = 1, 2048
+         IF (CMN_XMSSG(IDX_K) .NE. 0) THEN
+            WRITE (6, 908) 'XMSSG', IDX_K, CMN_XMSSG(IDX_K)
+         END IF
+  112 CONTINUE
+C     ---- CASE 2 ----
+      DO 113 IDX_K = 1, 2048
+         CMN_FEERXC(IDX_K) = 1
+  113 CONTINUE
+      CMN_FEERXC(1) = 1
+      CMN_FEERXC(2) = 2
+      CMN_FEERXC(3) = 3
+      CMN_FEERXC(4) = 4
+      CMN_FEERXC(5) = 1
+      CMN_FEERXC(6) = 2
+      CMN_FEERXC(7) = 3
+      CMN_FEERXC(8) = 4
+      CMN_FEERXC(9) = 1
+      CMN_FEERXC(10) = 2
+      CMN_FEERXC(11) = 3
+      CMN_FEERXC(12) = 4
+      CMN_FEERXC(13) = 1
+      CMN_FEERXC(14) = 2
+      CMN_FEERXC(15) = 3
+      CMN_FEERXC(16) = 4
+      DO 114 IDX_K = 1, 2048
+         CMN_SYSTEM(IDX_K) = 1
+  114 CONTINUE
+      CMN_SYSTEM(2) = 6
+      CMN_SYSTEM(46) = 40030021
+      CMN_SYSTEM(47) = 50060032
+      CMN_SYSTEM(48) = 20090040
+      CMN_SYSTEM(49) = 30120001
+      CMN_SYSTEM(50) = 40150012
+      CMN_SYSTEM(51) = 50180020
+      CMN_SYSTEM(52) = 20210031
+      CMN_SYSTEM(53) = 30240042
+      CMN_SYSTEM(54) = 40270000
+      DO 115 IDX_K = 1, 2048
+         CMN_XMSSG(IDX_K) = 1
+  115 CONTINUE
+      CMN_XMSSG(1) = 1
+      CMN_XMSSG(2) = 2
+      CMN_XMSSG(3) = 3
+      CMN_XMSSG(4) = 4
+      CMN_XMSSG(5) = 1
+      CMN_XMSSG(6) = 2
+      CMN_XMSSG(7) = 3
+      CMN_XMSSG(8) = 4
+      CMN_XMSSG(9) = 1
+      CMN_XMSSG(10) = 2
+      CMN_XMSSG(11) = 3
+      CMN_XMSSG(12) = 4
+      CMN_XMSSG(13) = 1
+      CMN_XMSSG(14) = 2
+      CMN_XMSSG(15) = 3
+      CMN_XMSSG(16) = 4
+      DO 116 IDX_K = 1, 2048
+         A_RIGHT(IDX_K) = 1.0E0
+  116 CONTINUE
+      A_RIGHT(1) = -1.500000E0
+      A_RIGHT(2) = -0.500000E0
+      A_RIGHT(3) = 0.750000E0
+      A_RIGHT(4) = 0.750000E0
+      A_RIGHT(5) = 3.750000E0
+      A_RIGHT(6) = 3.500000E0
+      A_RIGHT(7) = 2.000000E0
+      A_RIGHT(8) = 2.750000E0
+      A_RIGHT(9) = -1.250000E0
+      A_RIGHT(10) = 0.250000E0
+      A_RIGHT(11) = -2.500000E0
+      A_RIGHT(12) = -1.750000E0
+      A_RIGHT(13) = 3.000000E0
+      A_RIGHT(14) = -0.750000E0
+      A_RIGHT(15) = -2.250000E0
+      A_RIGHT(16) = -2.000000E0
+      A_RIGHT(17) = 2.000000E0
+      A_RIGHT(18) = -0.500000E0
+      A_RIGHT(19) = -1.500000E0
+      A_RIGHT(20) = -3.500000E0
+      A_RIGHT(21) = 0.750000E0
+      A_RIGHT(22) = -2.750000E0
+      A_RIGHT(23) = 2.250000E0
+      A_RIGHT(24) = 0.250000E0
+      A_RIGHT(25) = 1.250000E0
+      A_RIGHT(26) = 3.250000E0
+      A_RIGHT(27) = -0.750000E0
+      A_RIGHT(28) = 3.000000E0
+      A_RIGHT(29) = 0.750000E0
+      A_RIGHT(30) = -1.500000E0
+      A_RIGHT(31) = 3.250000E0
+      A_RIGHT(32) = 2.500000E0
+      DO 117 IDX_K = 1, 2048
+         A_LEFT(IDX_K) = 1.0E0
+  117 CONTINUE
+      A_LEFT(1) = 0.750000E0
+      A_LEFT(2) = 2.000000E0
+      A_LEFT(3) = -1.750000E0
+      A_LEFT(4) = 3.250000E0
+      A_LEFT(5) = 0.750000E0
+      A_LEFT(6) = 2.250000E0
+      A_LEFT(7) = -1.250000E0
+      A_LEFT(8) = 3.750000E0
+      A_LEFT(9) = 3.750000E0
+      A_LEFT(10) = -0.250000E0
+      A_LEFT(11) = -1.750000E0
+      A_LEFT(12) = -1.250000E0
+      A_LEFT(13) = 2.250000E0
+      A_LEFT(14) = -3.250000E0
+      A_LEFT(15) = 0.750000E0
+      A_LEFT(16) = -1.500000E0
+      A_LEFT(17) = -1.750000E0
+      A_LEFT(18) = -3.000000E0
+      A_LEFT(19) = 3.250000E0
+      A_LEFT(20) = -2.000000E0
+      A_LEFT(21) = -2.000000E0
+      A_LEFT(22) = 3.250000E0
+      A_LEFT(23) = -2.250000E0
+      A_LEFT(24) = -1.750000E0
+      A_LEFT(25) = -0.500000E0
+      A_LEFT(26) = -2.250000E0
+      A_LEFT(27) = 1.000000E0
+      A_LEFT(28) = -0.750000E0
+      A_LEFT(29) = 0.250000E0
+      A_LEFT(30) = 3.000000E0
+      A_LEFT(31) = -0.500000E0
+      A_LEFT(32) = -3.500000E0
+      A_SIZE2 = 1
+      A_OPTION = 1
+      DO 118 IDX_K = 1, 2048
+         A_RI(IDX_K) = 1.0E0
+  118 CONTINUE
+      A_RI(1) = 3.000000E0
+      A_RI(2) = -3.250000E0
+      A_RI(3) = 2.250000E0
+      A_RI(4) = -1.250000E0
+      A_RI(5) = 1.000000E0
+      A_RI(6) = -2.250000E0
+      A_RI(7) = -3.500000E0
+      A_RI(8) = 0.500000E0
+      A_RI(9) = 2.500000E0
+      A_RI(10) = 2.750000E0
+      A_RI(11) = 1.000000E0
+      A_RI(12) = 3.250000E0
+      A_RI(13) = 2.000000E0
+      A_RI(14) = -3.750000E0
+      A_RI(15) = 2.000000E0
+      A_RI(16) = 3.250000E0
+      A_RI(17) = -1.750000E0
+      A_RI(18) = 2.000000E0
+      A_RI(19) = 0.500000E0
+      A_RI(20) = 3.750000E0
+      A_RI(21) = 2.000000E0
+      A_RI(22) = 3.750000E0
+      A_RI(23) = -3.750000E0
+      A_RI(24) = 2.000000E0
+      A_RI(25) = 0.250000E0
+      A_RI(26) = 1.000000E0
+      A_RI(27) = 3.000000E0
+      A_RI(28) = 0.250000E0
+      A_RI(29) = -3.500000E0
+      A_RI(30) = -2.750000E0
+      A_RI(31) = 3.000000E0
+      A_RI(32) = -3.000000E0
+      CALL CFNOR1(A_RIGHT, A_LEFT, A_SIZE2, A_OPTION, A_RI)
+      WRITE (6, 900) 2
+      DO 119 IDX_K = 1, 2048
+         IF (A_RIGHT(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'RIGHT', IDX_K, A_RIGHT(IDX_K)
+         END IF
+  119 CONTINUE
+      DO 120 IDX_K = 1, 2048
+         IF (A_LEFT(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'LEFT', IDX_K, A_LEFT(IDX_K)
+         END IF
+  120 CONTINUE
+      DO 121 IDX_K = 1, 2048
+         IF (A_RI(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'RI', IDX_K, A_RI(IDX_K)
+         END IF
+  121 CONTINUE
+      DO 122 IDX_K = 1, 2048
+         IF (CMN_FEERXC(IDX_K) .NE. 0) THEN
+            WRITE (6, 908) 'FEERXC', IDX_K, CMN_FEERXC(IDX_K)
+         END IF
+  122 CONTINUE
+      DO 123 IDX_K = 1, 2048
+         IF (CMN_SYSTEM(IDX_K) .NE. 0) THEN
+            WRITE (6, 908) 'SYSTEM', IDX_K, CMN_SYSTEM(IDX_K)
+         END IF
+  123 CONTINUE
+      DO 124 IDX_K = 1, 2048
+         IF (CMN_XMSSG(IDX_K) .NE. 0) THEN
+            WRITE (6, 908) 'XMSSG', IDX_K, CMN_XMSSG(IDX_K)
+         END IF
+  124 CONTINUE
+C     ---- CASE 3 ----
+      DO 125 IDX_K = 1, 2048
+         CMN_FEERXC(IDX_K) = 1
+  125 CONTINUE
+      CMN_FEERXC(1) = 4
+      CMN_FEERXC(2) = 1
+      CMN_FEERXC(3) = 2
+      CMN_FEERXC(4) = 3
+      CMN_FEERXC(5) = 4
+      CMN_FEERXC(6) = 1
+      CMN_FEERXC(7) = 2
+      CMN_FEERXC(8) = 3
+      CMN_FEERXC(9) = 4
+      CMN_FEERXC(10) = 1
+      CMN_FEERXC(11) = 2
+      CMN_FEERXC(12) = 3
+      CMN_FEERXC(13) = 4
+      CMN_FEERXC(14) = 1
+      CMN_FEERXC(15) = 2
+      CMN_FEERXC(16) = 3
+      DO 126 IDX_K = 1, 2048
+         CMN_SYSTEM(IDX_K) = 1
+  126 CONTINUE
+      CMN_SYSTEM(2) = 6
+      CMN_SYSTEM(46) = 50030031
+      CMN_SYSTEM(47) = 20060042
+      CMN_SYSTEM(48) = 30090000
+      CMN_SYSTEM(49) = 40120011
+      CMN_SYSTEM(50) = 50150022
+      CMN_SYSTEM(51) = 20180030
+      CMN_SYSTEM(52) = 30210041
+      CMN_SYSTEM(53) = 40240002
+      CMN_SYSTEM(54) = 50270010
+      DO 127 IDX_K = 1, 2048
+         CMN_XMSSG(IDX_K) = 1
+  127 CONTINUE
+      CMN_XMSSG(1) = 4
+      CMN_XMSSG(2) = 1
+      CMN_XMSSG(3) = 2
+      CMN_XMSSG(4) = 3
+      CMN_XMSSG(5) = 4
+      CMN_XMSSG(6) = 1
+      CMN_XMSSG(7) = 2
+      CMN_XMSSG(8) = 3
+      CMN_XMSSG(9) = 4
+      CMN_XMSSG(10) = 1
+      CMN_XMSSG(11) = 2
+      CMN_XMSSG(12) = 3
+      CMN_XMSSG(13) = 4
+      CMN_XMSSG(14) = 1
+      CMN_XMSSG(15) = 2
+      CMN_XMSSG(16) = 3
+      DO 128 IDX_K = 1, 2048
+         A_RIGHT(IDX_K) = 1.0E0
+  128 CONTINUE
+      A_RIGHT(1) = -3.250000E0
+      A_RIGHT(2) = 2.250000E0
+      A_RIGHT(3) = -2.500000E0
+      A_RIGHT(4) = -3.250000E0
+      A_RIGHT(5) = -2.000000E0
+      A_RIGHT(6) = -3.500000E0
+      A_RIGHT(7) = -0.750000E0
+      A_RIGHT(8) = -0.500000E0
+      A_RIGHT(9) = -1.750000E0
+      A_RIGHT(10) = 2.250000E0
+      A_RIGHT(11) = 3.750000E0
+      A_RIGHT(12) = 0.750000E0
+      A_RIGHT(13) = -1.250000E0
+      A_RIGHT(14) = 0.500000E0
+      A_RIGHT(15) = -1.000000E0
+      A_RIGHT(16) = -2.500000E0
+      A_RIGHT(17) = 2.750000E0
+      A_RIGHT(18) = 1.500000E0
+      A_RIGHT(19) = 1.500000E0
+      A_RIGHT(20) = -0.750000E0
+      A_RIGHT(21) = 1.500000E0
+      A_RIGHT(22) = -0.750000E0
+      A_RIGHT(23) = 1.250000E0
+      A_RIGHT(24) = -2.500000E0
+      A_RIGHT(25) = 2.000000E0
+      A_RIGHT(26) = 2.500000E0
+      A_RIGHT(27) = -2.000000E0
+      A_RIGHT(28) = -2.250000E0
+      A_RIGHT(29) = 2.500000E0
+      A_RIGHT(30) = 3.250000E0
+      A_RIGHT(31) = -3.250000E0
+      A_RIGHT(32) = -1.750000E0
+      DO 129 IDX_K = 1, 2048
+         A_LEFT(IDX_K) = 1.0E0
+  129 CONTINUE
+      A_LEFT(1) = -0.250000E0
+      A_LEFT(2) = -2.750000E0
+      A_LEFT(3) = -3.000000E0
+      A_LEFT(4) = 3.500000E0
+      A_LEFT(5) = 0.750000E0
+      A_LEFT(6) = -0.750000E0
+      A_LEFT(7) = -0.750000E0
+      A_LEFT(8) = 2.000000E0
+      A_LEFT(9) = -2.000000E0
+      A_LEFT(10) = 0.250000E0
+      A_LEFT(11) = -3.500000E0
+      A_LEFT(12) = -3.750000E0
+      A_LEFT(13) = -1.250000E0
+      A_LEFT(14) = -0.500000E0
+      A_LEFT(15) = 2.000000E0
+      A_LEFT(16) = -2.000000E0
+      A_LEFT(17) = -0.750000E0
+      A_LEFT(18) = 0.250000E0
+      A_LEFT(19) = 3.750000E0
+      A_LEFT(20) = 1.250000E0
+      A_LEFT(21) = -2.750000E0
+      A_LEFT(22) = -2.000000E0
+      A_LEFT(23) = -0.500000E0
+      A_LEFT(24) = 1.500000E0
+      A_LEFT(25) = -0.250000E0
+      A_LEFT(26) = 0.250000E0
+      A_LEFT(27) = -0.750000E0
+      A_LEFT(28) = 3.250000E0
+      A_LEFT(29) = -2.750000E0
+      A_LEFT(30) = -1.000000E0
+      A_LEFT(31) = 0.500000E0
+      A_LEFT(32) = 3.000000E0
+      A_SIZE2 = 4
+      A_OPTION = 1
+      DO 130 IDX_K = 1, 2048
+         A_RI(IDX_K) = 1.0E0
+  130 CONTINUE
+      A_RI(1) = 3.500000E0
+      A_RI(2) = -2.250000E0
+      A_RI(3) = -3.500000E0
+      A_RI(4) = 2.250000E0
+      A_RI(5) = -1.250000E0
+      A_RI(6) = 1.500000E0
+      A_RI(7) = -2.000000E0
+      A_RI(8) = -1.000000E0
+      A_RI(9) = 2.250000E0
+      A_RI(10) = -0.250000E0
+      A_RI(11) = -3.250000E0
+      A_RI(12) = -3.750000E0
+      A_RI(13) = -1.000000E0
+      A_RI(14) = 2.750000E0
+      A_RI(15) = -1.250000E0
+      A_RI(16) = -3.000000E0
+      A_RI(17) = 1.250000E0
+      A_RI(18) = -3.750000E0
+      A_RI(19) = 2.000000E0
+      A_RI(20) = -3.500000E0
+      A_RI(21) = -3.250000E0
+      A_RI(22) = -3.250000E0
+      A_RI(23) = -3.000000E0
+      A_RI(24) = 3.000000E0
+      A_RI(25) = -0.500000E0
+      A_RI(26) = 3.000000E0
+      A_RI(27) = -0.750000E0
+      A_RI(28) = 2.250000E0
+      A_RI(29) = -1.750000E0
+      A_RI(30) = -3.750000E0
+      A_RI(31) = -2.500000E0
+      A_RI(32) = 3.750000E0
+      CALL CFNOR1(A_RIGHT, A_LEFT, A_SIZE2, A_OPTION, A_RI)
+      WRITE (6, 900) 3
+      DO 131 IDX_K = 1, 2048
+         IF (A_RIGHT(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'RIGHT', IDX_K, A_RIGHT(IDX_K)
+         END IF
+  131 CONTINUE
+      DO 132 IDX_K = 1, 2048
+         IF (A_LEFT(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'LEFT', IDX_K, A_LEFT(IDX_K)
+         END IF
+  132 CONTINUE
+      DO 133 IDX_K = 1, 2048
+         IF (A_RI(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'RI', IDX_K, A_RI(IDX_K)
+         END IF
+  133 CONTINUE
+      DO 134 IDX_K = 1, 2048
+         IF (CMN_FEERXC(IDX_K) .NE. 0) THEN
+            WRITE (6, 908) 'FEERXC', IDX_K, CMN_FEERXC(IDX_K)
+         END IF
+  134 CONTINUE
+      DO 135 IDX_K = 1, 2048
+         IF (CMN_SYSTEM(IDX_K) .NE. 0) THEN
+            WRITE (6, 908) 'SYSTEM', IDX_K, CMN_SYSTEM(IDX_K)
+         END IF
+  135 CONTINUE
+      DO 136 IDX_K = 1, 2048
+         IF (CMN_XMSSG(IDX_K) .NE. 0) THEN
+            WRITE (6, 908) 'XMSSG', IDX_K, CMN_XMSSG(IDX_K)
+         END IF
+  136 CONTINUE
+      STOP
+  900 FORMAT ('CASE ', I2)
+  901 FORMAT ('  ', A6, '(', I4, ')=', L1)
+  905 FORMAT ('  ', A6, '(', I4, ')=[', A, ']')
+  908 FORMAT ('  ', A6, '(', I4, ')=', Z8.8)
+  916 FORMAT ('  ', A6, '(', I4, ')=', Z16.16)
+  928 FORMAT ('  ', A6, '(', I4, ')=', Z8.8, ',', Z8.8)
+  936 FORMAT ('  ', A6, '(', I4, ')=', Z16.16, ',', Z16.16)
+      END
