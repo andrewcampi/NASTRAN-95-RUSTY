@@ -41,3 +41,5 @@ pub mod amatrx;
 pub mod alg07;
 pub mod alg12;
 pub mod intert;
+pub mod subi;
+pub mod snpdf;
