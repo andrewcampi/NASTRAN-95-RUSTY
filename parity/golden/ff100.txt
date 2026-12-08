@@ -1,0 +1,6 @@
+CASE  1
+     RET(   1)=C59C33F8
+CASE  2
+     RET(   1)=7F800000
+CASE  3
+     RET(   1)=3CD055DF

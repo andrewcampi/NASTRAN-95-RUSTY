@@ -1,0 +1,6 @@
+CASE  1
+     RET(   1)=BF035E7D
+CASE  2
+     RET(   1)=7F800000
+CASE  3
+     RET(   1)=BF842EC0
