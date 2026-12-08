@@ -12,10 +12,16 @@ pub struct Context {
     pub condad: WordBuf,
     /// `COMMON /CONDAS/` (5 words, used by 153 units).
     pub condas: WordBuf,
+    /// `COMMON /GAS/` (6 words, used by 9 units).
+    pub gas: WordBuf,
     /// `COMMON /GPTA1/` (2153 words, used by 55 units).
     pub gpta1: WordBuf,
     /// `COMMON /SYSTEM/` (178 words, used by 965 units).
     pub system: WordBuf,
+    /// `COMMON /UD3PRT/` (3 words, used by 9 units).
+    pub ud3prt: WordBuf,
+    /// `COMMON /UPAGE/` (2 words, used by 2 units).
+    pub upage: WordBuf,
     /// `COMMON /XFIAT/` (1103 words, used by 34 units).
     pub xfiat: WordBuf,
     /// `COMMON /XFIST/` (114 words, used by 35 units).
@@ -33,8 +39,11 @@ impl Context {
         let mut ctx = Self {
             condad: WordBuf::new(16),
             condas: WordBuf::new(16),
+            gas: WordBuf::new(16),
             gpta1: WordBuf::new(2153),
             system: WordBuf::new(178),
+            ud3prt: WordBuf::new(16),
+            upage: WordBuf::new(16),
             xfiat: WordBuf::new(1103),
             xfist: WordBuf::new(114),
         };

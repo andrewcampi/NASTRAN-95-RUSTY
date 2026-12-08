@@ -15,3 +15,8 @@ pub mod dbmnam;
 pub mod makmcb;
 pub mod zeroc;
 pub mod alg17;
+pub mod alg03;
+pub mod alg2;
+pub mod alg3;
+pub mod alg4;
+pub mod alg9;
