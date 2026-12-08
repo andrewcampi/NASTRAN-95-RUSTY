@@ -14,6 +14,8 @@ pub struct Context {
     pub io: etch_f77_rt::IoRuntime,
     /// `COMMON /BANDB/` (9 words, used by 16 units).
     pub bandb: WordBuf,
+    /// `COMMON /BANDD/` (9 words, used by 10 units).
+    pub bandd: WordBuf,
     /// `COMMON /BANDG/` (3 words, used by 8 units).
     pub bandg: WordBuf,
     /// `COMMON /BANDS/` (11 words, used by 26 units).
@@ -107,6 +109,7 @@ impl Context {
         let mut ctx = Self {
             io: etch_f77_rt::IoRuntime::new(),
             bandb: WordBuf::new(16),
+            bandd: WordBuf::new(16),
             bandg: WordBuf::new(16),
             bands: WordBuf::new(16),
             blank: WordBuf::new(116),
