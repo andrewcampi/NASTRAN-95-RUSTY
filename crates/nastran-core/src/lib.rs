@@ -38,3 +38,6 @@ pub mod alg8;
 pub mod alg10;
 pub mod alg6;
 pub mod amatrx;
+pub mod alg07;
+pub mod alg12;
+pub mod intert;
