@@ -43,3 +43,5 @@ pub mod alg12;
 pub mod intert;
 pub mod subi;
 pub mod snpdf;
+pub mod zj;
+pub mod findc;
