@@ -26,3 +26,8 @@ pub mod f89;
 pub mod ff100;
 pub mod alg14;
 pub mod alg15;
+pub mod alg18;
+pub mod alg01;
+pub mod alg29;
+pub mod alg5;
+pub mod alg30;
