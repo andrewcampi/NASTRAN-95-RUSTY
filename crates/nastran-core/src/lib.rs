@@ -91,3 +91,6 @@ pub mod alg16;
 pub mod alg06;
 pub mod algpb;
 pub mod allmat;
+pub mod fzy2;
+pub mod idf1;
+pub mod idf2;
