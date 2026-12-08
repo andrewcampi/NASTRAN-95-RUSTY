@@ -1,0 +1,150 @@
+      PROGRAM ANGTDR
+C     Auto-generated bit-exact parity driver for ANGTRS (Rusty Etch).
+      REAL A_THETA
+      INTEGER A_K
+      REAL A_TRANS(2048)
+      INTEGER IDX_K, RET_ALT
+C     ---- CASE 1 ----
+      A_THETA = 2.500000E0
+      A_K = 3
+      DO 101 IDX_K = 1, 2048
+         A_TRANS(IDX_K) = 0.0E0
+  101 CONTINUE
+      A_TRANS(1) = -3.250000E0
+      A_TRANS(2) = 0.750000E0
+      A_TRANS(3) = -2.250000E0
+      A_TRANS(4) = -0.750000E0
+      A_TRANS(5) = -1.250000E0
+      A_TRANS(6) = 0.500000E0
+      A_TRANS(7) = -3.500000E0
+      A_TRANS(8) = 2.250000E0
+      A_TRANS(9) = 0.750000E0
+      A_TRANS(10) = 2.500000E0
+      A_TRANS(11) = -0.500000E0
+      A_TRANS(12) = 3.250000E0
+      A_TRANS(13) = 1.500000E0
+      A_TRANS(14) = 1.750000E0
+      A_TRANS(15) = 1.500000E0
+      A_TRANS(16) = -3.000000E0
+      A_TRANS(17) = 2.000000E0
+      A_TRANS(18) = 0.500000E0
+      A_TRANS(19) = -0.250000E0
+      A_TRANS(20) = 2.250000E0
+      A_TRANS(21) = 0.250000E0
+      A_TRANS(22) = 2.750000E0
+      A_TRANS(23) = 1.500000E0
+      A_TRANS(24) = -0.250000E0
+      A_TRANS(25) = -0.250000E0
+      A_TRANS(26) = 1.250000E0
+      A_TRANS(27) = 0.750000E0
+      A_TRANS(28) = 0.500000E0
+      A_TRANS(29) = 3.000000E0
+      A_TRANS(30) = -2.000000E0
+      A_TRANS(31) = -3.500000E0
+      A_TRANS(32) = 0.250000E0
+      CALL ANGTRS(A_THETA, A_K, A_TRANS)
+      WRITE (6, 900) 1
+      DO 102 IDX_K = 1, 2048
+         IF (A_TRANS(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'TRANS', IDX_K, A_TRANS(IDX_K)
+         END IF
+  102 CONTINUE
+C     ---- CASE 2 ----
+      A_THETA = 0.250000E0
+      A_K = 1
+      DO 103 IDX_K = 1, 2048
+         A_TRANS(IDX_K) = 0.0E0
+  103 CONTINUE
+      A_TRANS(1) = 0.000000E0
+      A_TRANS(2) = 0.000000E0
+      A_TRANS(3) = 0.000000E0
+      A_TRANS(4) = -0.500000E0
+      A_TRANS(5) = 2.500000E0
+      A_TRANS(6) = -3.250000E0
+      A_TRANS(7) = 2.250000E0
+      A_TRANS(8) = 2.500000E0
+      A_TRANS(9) = 1.500000E0
+      A_TRANS(10) = -2.500000E0
+      A_TRANS(11) = 1.500000E0
+      A_TRANS(12) = 1.000000E0
+      A_TRANS(13) = 3.500000E0
+      A_TRANS(14) = -0.750000E0
+      A_TRANS(15) = 0.000000E0
+      A_TRANS(16) = -3.000000E0
+      A_TRANS(17) = 2.750000E0
+      A_TRANS(18) = -0.500000E0
+      A_TRANS(19) = 1.250000E0
+      A_TRANS(20) = 3.000000E0
+      A_TRANS(21) = -1.000000E0
+      A_TRANS(22) = 1.000000E0
+      A_TRANS(23) = -3.000000E0
+      A_TRANS(24) = 0.250000E0
+      A_TRANS(25) = -3.000000E0
+      A_TRANS(26) = -2.750000E0
+      A_TRANS(27) = 1.000000E0
+      A_TRANS(28) = 0.500000E0
+      A_TRANS(29) = 3.500000E0
+      A_TRANS(30) = 0.500000E0
+      A_TRANS(31) = -2.500000E0
+      A_TRANS(32) = -3.000000E0
+      CALL ANGTRS(A_THETA, A_K, A_TRANS)
+      WRITE (6, 900) 2
+      DO 104 IDX_K = 1, 2048
+         IF (A_TRANS(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'TRANS', IDX_K, A_TRANS(IDX_K)
+         END IF
+  104 CONTINUE
+C     ---- CASE 3 ----
+      A_THETA = 0.750000E0
+      A_K = 1
+      DO 105 IDX_K = 1, 2048
+         A_TRANS(IDX_K) = 0.0E0
+  105 CONTINUE
+      A_TRANS(1) = -2.750000E0
+      A_TRANS(2) = -3.750000E0
+      A_TRANS(3) = 0.750000E0
+      A_TRANS(4) = -2.000000E0
+      A_TRANS(5) = 3.000000E0
+      A_TRANS(6) = -1.500000E0
+      A_TRANS(7) = -1.000000E0
+      A_TRANS(8) = -2.750000E0
+      A_TRANS(9) = -0.500000E0
+      A_TRANS(10) = -3.250000E0
+      A_TRANS(11) = -3.000000E0
+      A_TRANS(12) = -3.000000E0
+      A_TRANS(13) = -3.500000E0
+      A_TRANS(14) = -3.000000E0
+      A_TRANS(15) = -2.750000E0
+      A_TRANS(16) = -0.250000E0
+      A_TRANS(17) = -2.750000E0
+      A_TRANS(18) = 3.500000E0
+      A_TRANS(19) = 3.500000E0
+      A_TRANS(20) = 3.750000E0
+      A_TRANS(21) = 2.500000E0
+      A_TRANS(22) = 1.750000E0
+      A_TRANS(23) = 0.750000E0
+      A_TRANS(24) = 1.250000E0
+      A_TRANS(25) = -2.000000E0
+      A_TRANS(26) = -3.250000E0
+      A_TRANS(27) = -2.750000E0
+      A_TRANS(28) = -2.500000E0
+      A_TRANS(29) = 2.750000E0
+      A_TRANS(30) = -3.500000E0
+      A_TRANS(31) = 3.500000E0
+      A_TRANS(32) = 2.000000E0
+      CALL ANGTRS(A_THETA, A_K, A_TRANS)
+      WRITE (6, 900) 3
+      DO 106 IDX_K = 1, 2048
+         IF (A_TRANS(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'TRANS', IDX_K, A_TRANS(IDX_K)
+         END IF
+  106 CONTINUE
+      STOP
+  900 FORMAT ('CASE ', I2)
+  901 FORMAT ('  ', A6, '(', I4, ')=', L1)
+  905 FORMAT ('  ', A6, '(', I4, ')=[', A, ']')
+  908 FORMAT ('  ', A6, '(', I4, ')=', Z8.8)
+  916 FORMAT ('  ', A6, '(', I4, ')=', Z16.16)
+  928 FORMAT ('  ', A6, '(', I4, ')=', Z8.8, ',', Z8.8)
+  936 FORMAT ('  ', A6, '(', I4, ')=', Z16.16, ',', Z16.16)
+      END
