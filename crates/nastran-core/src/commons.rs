@@ -18,6 +18,8 @@ pub struct Context {
     pub gpta1: WordBuf,
     /// `COMMON /SYSTEM/` (178 words, used by 965 units).
     pub system: WordBuf,
+    /// `COMMON /UD300C/` (8429 words, used by 10 units).
+    pub ud300c: WordBuf,
     /// `COMMON /UD3PRT/` (3 words, used by 9 units).
     pub ud3prt: WordBuf,
     /// `COMMON /UPAGE/` (2 words, used by 2 units).
@@ -42,6 +44,7 @@ impl Context {
             gas: WordBuf::new(16),
             gpta1: WordBuf::new(2153),
             system: WordBuf::new(178),
+            ud300c: WordBuf::new(8429),
             ud3prt: WordBuf::new(16),
             upage: WordBuf::new(16),
             xfiat: WordBuf::new(1103),
