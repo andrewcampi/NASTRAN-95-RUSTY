@@ -103,3 +103,8 @@ pub mod alg05;
 pub mod alg25;
 pub mod mbplot;
 pub mod stpbg;
+pub mod cxloop;
+pub mod timeeq;
+pub mod sdcom1;
+pub mod sdcom2;
+pub mod sdcom3;
