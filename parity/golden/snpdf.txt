@@ -1,0 +1,6 @@
+CASE  1
+     DIJ(   1)=3DE3BC86
+CASE  2
+     DIJ(   1)=3EE829EA
+CASE  3
+     DIJ(   1)=3D545DBB

@@ -1,0 +1,129 @@
+      PROGRAM SUBIDR
+C     Auto-generated bit-exact parity driver for SUBI (Rusty Etch).
+      REAL A_DA
+      REAL A_DZB
+      REAL A_DYB
+      REAL A_DAR
+      REAL A_DETA
+      REAL A_DZETA
+      REAL A_DCGAM
+      REAL A_DSGAM
+      REAL A_DEE
+      REAL A_DXI
+      REAL A_TL
+      REAL A_DETAI
+      REAL A_DZETAI
+      REAL A_DCGAMI
+      REAL A_DSGAMI
+      REAL A_DEEI
+      REAL A_DTLAMI
+      REAL A_DMUY
+      REAL A_DMUZ
+      INTEGER A_INFL
+      INTEGER A_IOUTFL
+      INTEGER IDX_K, RET_ALT
+C     ---- CASE 1 ----
+      A_DA = -3.000000E0
+      A_DZB = 2.250000E0
+      A_DYB = -2.000000E0
+      A_DAR = 2.500000E0
+      A_DETA = 0.750000E0
+      A_DZETA = 3.500000E0
+      A_DCGAM = 3.250000E0
+      A_DSGAM = -1.500000E0
+      A_DEE = -3.500000E0
+      A_DXI = -2.750000E0
+      A_TL = -2.250000E0
+      A_DETAI = 0.500000E0
+      A_DZETAI = 0.250000E0
+      A_DCGAMI = -0.500000E0
+      A_DSGAMI = -2.500000E0
+      A_DEEI = -2.250000E0
+      A_DTLAMI = 1.000000E0
+      A_DMUY = -2.500000E0
+      A_DMUZ = -1.750000E0
+      A_INFL = 5
+      A_IOUTFL = 4
+      CALL SUBI(A_DA, A_DZB, A_DYB, A_DAR, A_DETA, A_DZETA, A_DCGAM, A_DSGAM, A_DEE, A_DXI, A_TL, A_DETAI, A_DZETAI, A_DCGAMI, A_DSGAMI, A_DEEI, A_DTLAMI, A_DMUY, A_DMUZ, A_INFL, A_IOUTFL)
+      WRITE (6, 900) 1
+      WRITE (6, 908) 'DETAI', 1, A_DETAI
+      WRITE (6, 908) 'DZETAI', 1, A_DZETAI
+      WRITE (6, 908) 'DCGAMI', 1, A_DCGAMI
+      WRITE (6, 908) 'DSGAMI', 1, A_DSGAMI
+      WRITE (6, 908) 'DEEI', 1, A_DEEI
+      WRITE (6, 908) 'DTLAMI', 1, A_DTLAMI
+      WRITE (6, 908) 'DMUY', 1, A_DMUY
+      WRITE (6, 908) 'DMUZ', 1, A_DMUZ
+      WRITE (6, 908) 'IOUTFL', 1, A_IOUTFL
+C     ---- CASE 2 ----
+      A_DA = -0.250000E0
+      A_DZB = -3.250000E0
+      A_DYB = 3.500000E0
+      A_DAR = 1.500000E0
+      A_DETA = -0.500000E0
+      A_DZETA = -2.000000E0
+      A_DCGAM = -2.750000E0
+      A_DSGAM = 2.250000E0
+      A_DEE = -3.500000E0
+      A_DXI = -2.250000E0
+      A_TL = -2.000000E0
+      A_DETAI = -1.000000E0
+      A_DZETAI = -3.500000E0
+      A_DCGAMI = -2.750000E0
+      A_DSGAMI = -0.250000E0
+      A_DEEI = 3.500000E0
+      A_DTLAMI = 2.250000E0
+      A_DMUY = -2.000000E0
+      A_DMUZ = 1.000000E0
+      A_INFL = 0
+      A_IOUTFL = 0
+      CALL SUBI(A_DA, A_DZB, A_DYB, A_DAR, A_DETA, A_DZETA, A_DCGAM, A_DSGAM, A_DEE, A_DXI, A_TL, A_DETAI, A_DZETAI, A_DCGAMI, A_DSGAMI, A_DEEI, A_DTLAMI, A_DMUY, A_DMUZ, A_INFL, A_IOUTFL)
+      WRITE (6, 900) 2
+      WRITE (6, 908) 'DETAI', 1, A_DETAI
+      WRITE (6, 908) 'DZETAI', 1, A_DZETAI
+      WRITE (6, 908) 'DCGAMI', 1, A_DCGAMI
+      WRITE (6, 908) 'DSGAMI', 1, A_DSGAMI
+      WRITE (6, 908) 'DEEI', 1, A_DEEI
+      WRITE (6, 908) 'DTLAMI', 1, A_DTLAMI
+      WRITE (6, 908) 'DMUY', 1, A_DMUY
+      WRITE (6, 908) 'DMUZ', 1, A_DMUZ
+      WRITE (6, 908) 'IOUTFL', 1, A_IOUTFL
+C     ---- CASE 3 ----
+      A_DA = -3.250000E0
+      A_DZB = -3.750000E0
+      A_DYB = -1.250000E0
+      A_DAR = -1.000000E0
+      A_DETA = 0.250000E0
+      A_DZETA = 3.000000E0
+      A_DCGAM = 0.750000E0
+      A_DSGAM = 0.750000E0
+      A_DEE = 0.250000E0
+      A_DXI = 1.000000E0
+      A_TL = -3.000000E0
+      A_DETAI = -1.250000E0
+      A_DZETAI = 2.500000E0
+      A_DCGAMI = -1.750000E0
+      A_DSGAMI = 1.500000E0
+      A_DEEI = 0.500000E0
+      A_DTLAMI = 2.000000E0
+      A_DMUY = -2.250000E0
+      A_DMUZ = -1.750000E0
+      A_INFL = -3
+      A_IOUTFL = -4
+      CALL SUBI(A_DA, A_DZB, A_DYB, A_DAR, A_DETA, A_DZETA, A_DCGAM, A_DSGAM, A_DEE, A_DXI, A_TL, A_DETAI, A_DZETAI, A_DCGAMI, A_DSGAMI, A_DEEI, A_DTLAMI, A_DMUY, A_DMUZ, A_INFL, A_IOUTFL)
+      WRITE (6, 900) 3
+      WRITE (6, 908) 'DETAI', 1, A_DETAI
+      WRITE (6, 908) 'DZETAI', 1, A_DZETAI
+      WRITE (6, 908) 'DCGAMI', 1, A_DCGAMI
+      WRITE (6, 908) 'DSGAMI', 1, A_DSGAMI
+      WRITE (6, 908) 'DEEI', 1, A_DEEI
+      WRITE (6, 908) 'DTLAMI', 1, A_DTLAMI
+      WRITE (6, 908) 'DMUY', 1, A_DMUY
+      WRITE (6, 908) 'DMUZ', 1, A_DMUZ
+      WRITE (6, 908) 'IOUTFL', 1, A_IOUTFL
+      STOP
+  900 FORMAT ('CASE ', I2)
+  901 FORMAT ('  ', A6, '(', I4, ')=', L1)
+  908 FORMAT ('  ', A6, '(', I4, ')=', Z8.8)
+  916 FORMAT ('  ', A6, '(', I4, ')=', Z16.16)
+      END
