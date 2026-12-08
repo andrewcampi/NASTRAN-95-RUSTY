@@ -1,0 +1,38 @@
+[project]
+name = "nastran-95"
+
+[corpus]
+source_root = "vendor/nastran95"
+include = ["**/*.f", "**/*.for", "**/*.f77"]
+fixed_form = true
+line_length = 72
+
+[oracle]
+compiler = "gfortran"
+flags = ["-O0", "-ffp-contract=off", "-fno-fast-math", "-std=legacy", "-fdec", "-fallow-invalid-boz", "-ffixed-line-length-none"]
+binary = "build/nastran"
+baseline_command = "./tools/qualify.sh"
+docker_image = "gaggle-engineer:latest"
+golden_dir = "parity/golden"
+driver_dir = "parity/drivers"
+
+[rust]
+workspace_dir = "."
+crate_name = "nastran-core"
+crate_dir = "crates/nastran-core"
+runtime_crate_dir = "crates/etch-f77-rt"
+profile = "parity"
+
+[trace]
+output_dir = "traces"
+stream_to_stdout = true
+seed = 42
+
+[git]
+enabled = true
+base_branch = "main"
+branch_prefix = "etch/"
+max_modules_per_pr = 6
+create_pr = false
+auto_merge_no_squash = true
+remove_ported_fortran = false
