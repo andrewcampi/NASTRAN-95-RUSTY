@@ -82,3 +82,5 @@ pub mod dsxfsz;
 pub mod dbmlbk;
 pub mod dsmsg1;
 pub mod dsupkc;
+pub mod dbmdmp;
+pub mod invers;

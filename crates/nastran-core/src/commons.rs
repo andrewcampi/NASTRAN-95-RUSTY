@@ -44,6 +44,8 @@ pub struct Context {
     pub gpta1: WordBuf,
     /// `COMMON /LOGOUT/` (1 words, used by 15 units).
     pub logout: WordBuf,
+    /// `COMMON /MACHIN/` (6 words, used by 129 units).
+    pub machin: WordBuf,
     /// `COMMON /PACKX/` (5 words, used by 218 units).
     pub packx: WordBuf,
     /// `COMMON /SEM/` (33 words, used by 10 units).
@@ -100,6 +102,7 @@ impl Context {
             ginox: WordBuf::new(636),
             gpta1: WordBuf::new(2153),
             logout: WordBuf::new(16),
+            machin: WordBuf::new(16),
             packx: WordBuf::new(16),
             sem: WordBuf::new(33),
             system: WordBuf::new(178),
@@ -4363,6 +4366,12 @@ impl Context {
         ctx.xfiat.set_i32(1101, 0i32);
         ctx.xfiat.set_i32(1102, 0i32);
         ctx.xfiat.set_i32(1103, 0i32);
+        ctx.machin.set_i32(1, 0i32);
+        ctx.machin.set_i32(2, 0i32);
+        ctx.machin.set_i32(3, 0i32);
+        ctx.machin.set_i32(4, 0i32);
+        ctx.machin.set_i32(5, 0i32);
+        ctx.machin.set_i32(6, 0i32);
         ctx
     }
 }
