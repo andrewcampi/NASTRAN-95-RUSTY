@@ -33,6 +33,6 @@ enabled = true
 base_branch = "main"
 branch_prefix = "etch/"
 max_modules_per_pr = 6
-create_pr = false
+create_pr = true
 auto_merge_no_squash = true
 remove_ported_fortran = false
