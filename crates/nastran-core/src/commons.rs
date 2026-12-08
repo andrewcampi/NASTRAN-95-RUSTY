@@ -72,6 +72,8 @@ pub struct Context {
     pub sturmx: WordBuf,
     /// `COMMON /SYSTEM/` (178 words, used by 979 units).
     pub system: WordBuf,
+    /// `COMMON /TWO/` (33 words, used by 80 units).
+    pub two: WordBuf,
     /// `COMMON /UD300C/` (8429 words, used by 10 units).
     pub ud300c: WordBuf,
     /// `COMMON /UD3PRT/` (3 words, used by 9 units).
@@ -138,6 +140,7 @@ impl Context {
             smcomy: WordBuf::new(16),
             sturmx: WordBuf::new(16),
             system: WordBuf::new(178),
+            two: WordBuf::new(33),
             ud300c: WordBuf::new(8429),
             ud3prt: WordBuf::new(16),
             unpakx: WordBuf::new(16),
@@ -4529,6 +4532,39 @@ impl Context {
         ctx.xfiat.set_i32(1101, 0i32);
         ctx.xfiat.set_i32(1102, 0i32);
         ctx.xfiat.set_i32(1103, 0i32);
+        ctx.two.set_i32(1, 0i32);
+        ctx.two.set_i32(2, 1073741824i32);
+        ctx.two.set_i32(3, 536870912i32);
+        ctx.two.set_i32(4, 268435456i32);
+        ctx.two.set_i32(5, 134217728i32);
+        ctx.two.set_i32(6, 67108864i32);
+        ctx.two.set_i32(7, 33554432i32);
+        ctx.two.set_i32(8, 16777216i32);
+        ctx.two.set_i32(9, 8388608i32);
+        ctx.two.set_i32(10, 4194304i32);
+        ctx.two.set_i32(11, 2097152i32);
+        ctx.two.set_i32(12, 1048576i32);
+        ctx.two.set_i32(13, 524288i32);
+        ctx.two.set_i32(14, 262144i32);
+        ctx.two.set_i32(15, 131072i32);
+        ctx.two.set_i32(16, 65536i32);
+        ctx.two.set_i32(17, 32768i32);
+        ctx.two.set_i32(18, 16384i32);
+        ctx.two.set_i32(19, 8192i32);
+        ctx.two.set_i32(20, 4096i32);
+        ctx.two.set_i32(21, 2048i32);
+        ctx.two.set_i32(22, 1024i32);
+        ctx.two.set_i32(23, 512i32);
+        ctx.two.set_i32(24, 256i32);
+        ctx.two.set_i32(25, 128i32);
+        ctx.two.set_i32(26, 64i32);
+        ctx.two.set_i32(27, 32i32);
+        ctx.two.set_i32(28, 16i32);
+        ctx.two.set_i32(29, 8i32);
+        ctx.two.set_i32(30, 4i32);
+        ctx.two.set_i32(31, 2i32);
+        ctx.two.set_i32(32, 1i32);
+        ctx.two.set_i32(33, 0i32);
         ctx.machin.set_i32(1, 0i32);
         ctx.machin.set_i32(2, 0i32);
         ctx.machin.set_i32(3, 0i32);
