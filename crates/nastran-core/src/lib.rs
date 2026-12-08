@@ -140,3 +140,8 @@ pub mod cdivid;
 pub mod cfnor1;
 pub mod csub;
 pub mod cxtrny;
+pub mod chkfil;
+pub mod cifsdd;
+pub mod dsinqr;
+pub mod itcode;
+pub mod ittype;
