@@ -1,0 +1,6 @@
+CASE  1
+     RET(   1)=421B7408
+CASE  2
+     RET(   1)=00000000
+CASE  3
+     RET(   1)=4F13D13A
