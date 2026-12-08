@@ -98,3 +98,6 @@ pub mod sumphi;
 pub mod traile;
 pub mod dbmdmp;
 pub mod dsiodd;
+pub mod alg04;
+pub mod alg05;
+pub mod alg25;
