@@ -135,3 +135,8 @@ pub mod dvmag;
 pub mod gridip;
 pub mod sxloop;
 pub mod cdetm2;
+pub mod csumm;
+pub mod cdivid;
+pub mod cfnor1;
+pub mod csub;
+pub mod cxtrny;
