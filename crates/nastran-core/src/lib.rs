@@ -45,3 +45,6 @@ pub mod subi;
 pub mod snpdf;
 pub mod zj;
 pub mod findc;
+pub mod smccrd;
+pub mod smccrs;
+pub mod sadotb;

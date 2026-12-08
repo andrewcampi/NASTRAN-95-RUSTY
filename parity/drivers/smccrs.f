@@ -1,0 +1,253 @@
+      PROGRAM SMCCDR
+C     Auto-generated bit-exact parity driver for SMCCRS (Rusty Etch).
+      REAL A_TEMP(2048)
+      REAL A_ZIL(2048)
+      INTEGER A_ILIM
+      REAL A_ZOL
+      INTEGER IDX_K, RET_ALT
+C     ---- CASE 1 ----
+      DO 101 IDX_K = 1, 2048
+         A_TEMP(IDX_K) = 0.0E0
+  101 CONTINUE
+      A_TEMP(1) = -3.000000E0
+      A_TEMP(2) = 0.500000E0
+      A_TEMP(3) = 1.000000E0
+      A_TEMP(4) = -2.500000E0
+      A_TEMP(5) = -2.750000E0
+      A_TEMP(6) = -3.750000E0
+      A_TEMP(7) = -2.250000E0
+      A_TEMP(8) = -0.250000E0
+      A_TEMP(9) = 2.750000E0
+      A_TEMP(10) = 0.750000E0
+      A_TEMP(11) = 1.500000E0
+      A_TEMP(12) = 3.750000E0
+      A_TEMP(13) = -2.750000E0
+      A_TEMP(14) = -3.750000E0
+      A_TEMP(15) = -2.000000E0
+      A_TEMP(16) = 0.250000E0
+      A_TEMP(17) = -1.500000E0
+      A_TEMP(18) = -3.500000E0
+      A_TEMP(19) = -3.000000E0
+      A_TEMP(20) = -2.250000E0
+      A_TEMP(21) = 3.500000E0
+      A_TEMP(22) = -1.250000E0
+      A_TEMP(23) = 1.500000E0
+      A_TEMP(24) = 0.500000E0
+      A_TEMP(25) = 2.250000E0
+      A_TEMP(26) = 1.750000E0
+      A_TEMP(27) = -3.000000E0
+      A_TEMP(28) = 1.000000E0
+      A_TEMP(29) = 3.250000E0
+      A_TEMP(30) = 0.500000E0
+      A_TEMP(31) = 3.750000E0
+      A_TEMP(32) = 2.750000E0
+      DO 102 IDX_K = 1, 2048
+         A_ZIL(IDX_K) = 0.0E0
+  102 CONTINUE
+      A_ZIL(1) = -0.750000E0
+      A_ZIL(2) = -3.750000E0
+      A_ZIL(3) = 2.000000E0
+      A_ZIL(4) = -3.750000E0
+      A_ZIL(5) = -3.250000E0
+      A_ZIL(6) = -2.000000E0
+      A_ZIL(7) = 2.000000E0
+      A_ZIL(8) = 3.500000E0
+      A_ZIL(9) = -2.500000E0
+      A_ZIL(10) = -1.500000E0
+      A_ZIL(11) = 1.750000E0
+      A_ZIL(12) = 0.500000E0
+      A_ZIL(13) = -0.250000E0
+      A_ZIL(14) = -2.250000E0
+      A_ZIL(15) = -1.250000E0
+      A_ZIL(16) = -2.250000E0
+      A_ZIL(17) = -3.000000E0
+      A_ZIL(18) = 2.750000E0
+      A_ZIL(19) = -1.000000E0
+      A_ZIL(20) = 3.250000E0
+      A_ZIL(21) = 2.750000E0
+      A_ZIL(22) = 0.250000E0
+      A_ZIL(23) = -3.750000E0
+      A_ZIL(24) = -1.250000E0
+      A_ZIL(25) = 2.250000E0
+      A_ZIL(26) = 1.750000E0
+      A_ZIL(27) = -2.500000E0
+      A_ZIL(28) = -2.000000E0
+      A_ZIL(29) = -0.500000E0
+      A_ZIL(30) = 2.500000E0
+      A_ZIL(31) = -2.000000E0
+      A_ZIL(32) = -3.500000E0
+      A_ILIM = 1
+      A_ZOL = -1.000000E0
+      CALL SMCCRS(A_TEMP, A_ZIL, A_ILIM, A_ZOL)
+      WRITE (6, 900) 1
+      DO 103 IDX_K = 1, 2048
+         IF (A_TEMP(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'TEMP', IDX_K, A_TEMP(IDX_K)
+         END IF
+  103 CONTINUE
+C     ---- CASE 2 ----
+      DO 104 IDX_K = 1, 2048
+         A_TEMP(IDX_K) = 0.0E0
+  104 CONTINUE
+      A_TEMP(1) = 0.000000E0
+      A_TEMP(2) = 0.000000E0
+      A_TEMP(3) = 0.000000E0
+      A_TEMP(4) = -2.750000E0
+      A_TEMP(5) = 2.750000E0
+      A_TEMP(6) = -3.500000E0
+      A_TEMP(7) = -2.750000E0
+      A_TEMP(8) = -1.500000E0
+      A_TEMP(9) = 1.250000E0
+      A_TEMP(10) = -0.500000E0
+      A_TEMP(11) = -0.500000E0
+      A_TEMP(12) = 2.250000E0
+      A_TEMP(13) = 0.000000E0
+      A_TEMP(14) = 0.250000E0
+      A_TEMP(15) = 1.500000E0
+      A_TEMP(16) = -0.750000E0
+      A_TEMP(17) = -3.750000E0
+      A_TEMP(18) = -2.500000E0
+      A_TEMP(19) = -1.750000E0
+      A_TEMP(20) = -3.500000E0
+      A_TEMP(21) = -2.500000E0
+      A_TEMP(22) = 0.500000E0
+      A_TEMP(23) = 0.750000E0
+      A_TEMP(24) = -2.750000E0
+      A_TEMP(25) = 2.750000E0
+      A_TEMP(26) = 1.750000E0
+      A_TEMP(27) = 3.500000E0
+      A_TEMP(28) = -3.750000E0
+      A_TEMP(29) = 0.000000E0
+      A_TEMP(30) = -3.500000E0
+      A_TEMP(31) = 1.500000E0
+      A_TEMP(32) = 0.250000E0
+      DO 105 IDX_K = 1, 2048
+         A_ZIL(IDX_K) = 0.0E0
+  105 CONTINUE
+      A_ZIL(1) = 0.000000E0
+      A_ZIL(2) = 0.000000E0
+      A_ZIL(3) = 0.000000E0
+      A_ZIL(4) = 2.250000E0
+      A_ZIL(5) = -2.750000E0
+      A_ZIL(6) = 0.250000E0
+      A_ZIL(7) = 1.500000E0
+      A_ZIL(8) = -1.250000E0
+      A_ZIL(9) = 2.000000E0
+      A_ZIL(10) = -1.000000E0
+      A_ZIL(11) = 1.750000E0
+      A_ZIL(12) = 3.500000E0
+      A_ZIL(13) = 1.250000E0
+      A_ZIL(14) = 3.000000E0
+      A_ZIL(15) = -2.750000E0
+      A_ZIL(16) = 3.250000E0
+      A_ZIL(17) = 3.750000E0
+      A_ZIL(18) = -1.750000E0
+      A_ZIL(19) = 2.750000E0
+      A_ZIL(20) = 1.500000E0
+      A_ZIL(21) = -3.000000E0
+      A_ZIL(22) = -1.750000E0
+      A_ZIL(23) = 0.750000E0
+      A_ZIL(24) = -1.750000E0
+      A_ZIL(25) = 2.500000E0
+      A_ZIL(26) = -3.000000E0
+      A_ZIL(27) = -2.250000E0
+      A_ZIL(28) = 1.250000E0
+      A_ZIL(29) = 0.000000E0
+      A_ZIL(30) = 0.250000E0
+      A_ZIL(31) = -2.250000E0
+      A_ZIL(32) = 0.750000E0
+      A_ILIM = 1
+      A_ZOL = -2.250000E0
+      CALL SMCCRS(A_TEMP, A_ZIL, A_ILIM, A_ZOL)
+      WRITE (6, 900) 2
+      DO 106 IDX_K = 1, 2048
+         IF (A_TEMP(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'TEMP', IDX_K, A_TEMP(IDX_K)
+         END IF
+  106 CONTINUE
+C     ---- CASE 3 ----
+      DO 107 IDX_K = 1, 2048
+         A_TEMP(IDX_K) = 0.0E0
+  107 CONTINUE
+      A_TEMP(1) = 0.250000E0
+      A_TEMP(2) = -3.000000E0
+      A_TEMP(3) = -3.000000E0
+      A_TEMP(4) = 3.750000E0
+      A_TEMP(5) = 1.750000E0
+      A_TEMP(6) = -3.750000E0
+      A_TEMP(7) = -2.500000E0
+      A_TEMP(8) = 1.250000E0
+      A_TEMP(9) = -3.250000E0
+      A_TEMP(10) = 3.250000E0
+      A_TEMP(11) = 3.000000E0
+      A_TEMP(12) = -3.500000E0
+      A_TEMP(13) = 3.750000E0
+      A_TEMP(14) = 1.500000E0
+      A_TEMP(15) = 1.000000E0
+      A_TEMP(16) = 2.500000E0
+      A_TEMP(17) = 3.500000E0
+      A_TEMP(18) = 3.250000E0
+      A_TEMP(19) = -0.750000E0
+      A_TEMP(20) = 1.000000E0
+      A_TEMP(21) = -3.750000E0
+      A_TEMP(22) = 2.250000E0
+      A_TEMP(23) = 1.750000E0
+      A_TEMP(24) = -0.250000E0
+      A_TEMP(25) = -2.250000E0
+      A_TEMP(26) = -2.250000E0
+      A_TEMP(27) = -2.000000E0
+      A_TEMP(28) = 3.250000E0
+      A_TEMP(29) = -0.500000E0
+      A_TEMP(30) = 1.750000E0
+      A_TEMP(31) = -2.250000E0
+      A_TEMP(32) = 3.000000E0
+      DO 108 IDX_K = 1, 2048
+         A_ZIL(IDX_K) = 0.0E0
+  108 CONTINUE
+      A_ZIL(1) = -3.250000E0
+      A_ZIL(2) = -2.500000E0
+      A_ZIL(3) = -1.500000E0
+      A_ZIL(4) = -2.000000E0
+      A_ZIL(5) = -0.500000E0
+      A_ZIL(6) = -1.250000E0
+      A_ZIL(7) = 3.000000E0
+      A_ZIL(8) = 2.000000E0
+      A_ZIL(9) = 0.250000E0
+      A_ZIL(10) = -1.250000E0
+      A_ZIL(11) = -0.750000E0
+      A_ZIL(12) = -0.750000E0
+      A_ZIL(13) = -2.250000E0
+      A_ZIL(14) = 3.750000E0
+      A_ZIL(15) = 3.750000E0
+      A_ZIL(16) = 1.000000E0
+      A_ZIL(17) = -3.250000E0
+      A_ZIL(18) = -2.500000E0
+      A_ZIL(19) = 0.500000E0
+      A_ZIL(20) = 1.000000E0
+      A_ZIL(21) = -0.250000E0
+      A_ZIL(22) = 2.750000E0
+      A_ZIL(23) = 0.500000E0
+      A_ZIL(24) = 2.500000E0
+      A_ZIL(25) = -0.750000E0
+      A_ZIL(26) = 1.000000E0
+      A_ZIL(27) = 2.000000E0
+      A_ZIL(28) = -3.000000E0
+      A_ZIL(29) = 0.750000E0
+      A_ZIL(30) = -3.500000E0
+      A_ZIL(31) = -3.750000E0
+      A_ZIL(32) = 2.250000E0
+      A_ILIM = 5
+      A_ZOL = 3.250000E0
+      CALL SMCCRS(A_TEMP, A_ZIL, A_ILIM, A_ZOL)
+      WRITE (6, 900) 3
+      DO 109 IDX_K = 1, 2048
+         IF (A_TEMP(IDX_K) .NE. 0.0E0) THEN
+            WRITE (6, 908) 'TEMP', IDX_K, A_TEMP(IDX_K)
+         END IF
+  109 CONTINUE
+      STOP
+  900 FORMAT ('CASE ', I2)
+  901 FORMAT ('  ', A6, '(', I4, ')=', L1)
+  908 FORMAT ('  ', A6, '(', I4, ')=', Z8.8)
+  916 FORMAT ('  ', A6, '(', I4, ')=', Z16.16)
+      END
